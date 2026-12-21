@@ -40,6 +40,7 @@ questions show an empty frame.
 | --- | --- |
 | `index.html` | Page structure: full-width road scene (title, HUD and toggles sit on the sky), then the home / game / results screens on the grass below. |
 | `styles.css` | All styling. Design tokens are the CSS variables at the top. |
+| `js/gate.js` | The name box shown before the site opens, and the cookie that remembers it. |
 | `js/signs.js` | `SignArt`: builds the image address for a sign code, preloads images, and draws the top-down intersection diagrams. |
 | `js/catalog.js` | Turns `data/signs-catalog.js` into sign questions when the page loads. |
 | `js/scene.js` | `Scene`: the side-scrolling road, car, flags, particles and the drive animation. |
@@ -236,6 +237,19 @@ diagrams the same images are used at small size.
 
 - `1`–`4` or `A`–`D` pick an answer.
 - `Enter` or `Space` activates the focused button (Start, Next, Drive again).
+
+## Name box
+
+On first visit the page shows only an untitled text box in the middle of the screen. Typing the
+name (`WORD` in `js/gate.js`, compared without regard to capitals) opens the site at once; pressing
+Enter on anything else shakes the box and clears it.
+
+- The pass is remembered for a year in the cookie `drumbun_open`, with a copy in `localStorage`
+  because browsers ignore cookies for pages opened straight from a file.
+- While locked, `body[data-gate="locked"]` keeps the page laid out but invisible, so the road scene
+  measures itself correctly before it is shown.
+- This is a curtain, not a lock: the word is readable in the public source and the files can be
+  opened directly. It keeps casual visitors out, nothing more.
 
 ## Hosting on GitHub Pages
 

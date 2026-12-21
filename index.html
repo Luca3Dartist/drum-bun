@@ -9,7 +9,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body data-screen="home">
+<body data-screen="home" data-gate="locked">
+  <form class="gate" id="gate" autocomplete="off">
+    <input class="gate-input" id="gate-input" type="text" aria-label="Name" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go">
+  </form>
+  <script src="js/gate.js"></script>
   <div class="app">
     <section class="stage" aria-label="Road trip progress">
       <svg id="scene" role="img" aria-label="A car driving along a road with checkpoint flags"></svg>

@@ -58,6 +58,48 @@ button {
   cursor: pointer;
 }
 
+body[data-gate="locked"] {
+  overflow: hidden;
+}
+
+body[data-gate="locked"] .app {
+  visibility: hidden;
+}
+
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.gate-input {
+  width: min(320px, 100%);
+  height: 70px;
+  padding: 0 20px;
+  border: 5px solid var(--ink);
+  border-radius: 22px;
+  background: var(--cream);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 900;
+  font-size: 1.7rem;
+  text-align: center;
+  outline: none;
+}
+
+.gate-input:focus-visible {
+  outline: 4px solid var(--yellow);
+  outline-offset: 4px;
+}
+
+.gate.wrong .gate-input {
+  animation: shake 0.35s;
+  background: color-mix(in srgb, var(--coral) 30%, var(--cream));
+}
+
 [hidden] {
   display: none !important;
 }
