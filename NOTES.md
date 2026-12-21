@@ -237,14 +237,13 @@ diagrams the same images are used at small size.
 - `1`–`4` or `A`–`D` pick an answer.
 - `Enter` or `Space` activates the focused button (Start, Next, Drive again).
 
-## Hosting on GitLab Pages
+## Hosting on GitHub Pages
 
-`.gitlab-ci.yml` publishes the site with GitLab Pages: on every push to the default branch it copies
-`index.html`, `styles.css`, `js/` and `data/` into `public/`, which GitLab serves.
-All paths in the site are relative, so it works under the project's sub-address.
+The site needs no build step, so GitHub Pages can serve the repository as it is: in the repository,
+Settings → Pages → "Deploy from a branch", branch `main`, folder `/ (root)`. All paths in the site
+are relative, so it works under the `https://<username>.github.io/<repository>/` address.
 
-To keep the site private: project visibility Private, then Settings → General → Visibility →
-Pages → "Only project members". Visitors must then sign in to GitLab with an account that is a
-member of the project.
+On a free GitHub account Pages only works for public repositories, and a published site is open to
+anyone who has the address.
 
 Saved stats live in each browser, so every device keeps its own.
