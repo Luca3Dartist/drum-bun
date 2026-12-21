@@ -257,6 +257,11 @@ The site needs no build step, so GitHub Pages can serve the repository as it is:
 Settings → Pages → "Deploy from a branch", branch `main`, folder `/ (root)`. All paths in the site
 are relative, so it works under the `https://<username>.github.io/<repository>/` address.
 
+Browsers keep the stylesheet and scripts for a while, so a visitor can get a new page with old
+styles. To prevent that, every local file in `index.html` is loaded with a version mark
+(`styles.css?v=2`, `js/game.js?v=2`, …). **Whenever a stylesheet, script or data file changes, raise
+that number on all of them** before pushing; the browser then fetches the new files.
+
 On a free GitHub account Pages only works for public repositories, and a published site is open to
 anyone who has the address.
 
