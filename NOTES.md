@@ -1,0 +1,250 @@
+# Drum Bun — project notes
+
+The code has no comments by request. Everything worth explaining lives here.
+
+## The brief, in English
+
+Original request (translated from Romanian):
+
+> Take all the traffic rules that can appear in the theory test (like the official DGPCI practice exam).
+> For each question make 4 answers to choose from, with only 1 correct.
+> Build a site inspired by Krillion: there is a car and a question; when I answer correctly it feels satisfying
+> and I drive forward; when I am wrong it tells me why the right answer is right. It is not based on rarity
+> like Krillion, but the idea is the same: get as far as possible. A run has 7 questions (as many as Krillion),
+> with checkpoints such as average score and passing score. I want a personal best, a perfect-game streak and
+> a streak best. Style: vector, Kurzgesagt-like, but simple with thick outlines.
+> Build the site in English; only the questions are in Romanian, because I take the test in Romanian.
+> No comments in the code; keep a separate note.
+
+Later requests, also built in:
+
+- The car must drive forward, the scene fills the window width, and the question sits on the grass under the road.
+- Every Romanian road sign is included, with common signs drawn more often than rare ones.
+- Signs are real images (not drawings) shown in a rounded frame with a thick outline.
+- A "Mistakes run" that serves only questions answered wrong; a correct answer there removes the question.
+- Flat buttons (no thicker lower edge).
+- A "Cartoon text" toggle, on by default.
+- Stat cards without the coloured side strip: the whole card is a pastel tint of its colour.
+- Question bank reviewed against research on the real exam (see "Sources and accuracy").
+
+## How to open it
+
+Open `index.html` in a browser. There is no build step and no server is required.
+Two things come from the network: the Nunito font (Google Fonts; offline it falls back to a system font)
+and the road sign images (Wikimedia Commons, see "Road sign images"). Without a connection, sign
+questions show an empty frame.
+
+## Files
+
+| File | What it holds |
+| --- | --- |
+| `index.html` | Page structure: full-width road scene (title, HUD and toggles sit on the sky), then the home / game / results screens on the grass below. |
+| `styles.css` | All styling. Design tokens are the CSS variables at the top. |
+| `js/signs.js` | `SignArt`: builds the image address for a sign code, preloads images, and draws the top-down intersection diagrams. |
+| `js/catalog.js` | Turns `data/signs-catalog.js` into sign questions when the page loads. |
+| `js/scene.js` | `Scene`: the side-scrolling road, car, flags, particles and the drive animation. |
+| `js/game.js` | Game rules, timer, scoring, saved stats, sounds, rendering of the three screens. |
+| `data/questions-signs.js` | Hand-written sign questions (`sg`, `sr`), markings and signals (`mk`), intersection diagrams (`pr`). |
+| `data/signs-catalog.js` | One line per road sign: image code, how common it is, family, official name, explanation. |
+| `data/questions-road.js` | Priority (text), speed, manoeuvres, stopping and parking, lights. |
+| `data/questions-driver.js` | Rules and documents, penalties, safety and first aid, car and eco-driving. |
+
+## Game rules
+
+- A run is 7 questions (`RUN_LENGTH`).
+- A correct answer is worth 850 m (`BASE`) plus up to 150 m speed bonus (`BONUS`), which drains
+  linearly over the 30 s timer (`TIME_LIMIT`). A wrong answer or a timeout is worth 0 m.
+- The maximum run is therefore 7,000 m ("Full tank").
+- The pass line is 6 of 7 correct (`PASS_CORRECT`), placed at 6 × 850 = 5,100 m. Six of seven (85.7%)
+  mirrors the real exam's 22 of 26 (84.6%). The bonus is deliberately small enough that 5 perfect-speed
+  answers (5,000 m) can never reach the line, so crossing it always means 6 correct.
+- With the timer switched off there is no speed bonus; a correct answer is a flat 850 m.
+- The answer streak counts consecutive correct answers and carries across runs.
+- The perfect-run streak counts consecutive runs with 7 of 7.
+
+### Mistakes run
+
+- Every wrong answer (or timeout), in any run, puts that question on the mistakes list (`store.mistakes`).
+- "Mistakes run" serves up to 7 questions from that list, in random order; with fewer than 7 the run is
+  as long as the list. The button is disabled while the list is empty.
+- A correct answer in a mistakes run removes the question from the list. A correct answer in a normal run
+  does not: the list only shrinks in mistakes runs.
+- Mistakes runs still move the car and count for the answer streak and question history, but they do not
+  touch the run statistics (personal best, average, pass rate, perfect-run streak) and show no checkpoint
+  flags, because their length varies.
+- Saved data from before this feature is migrated once: questions whose last answer was wrong start on the list.
+
+## Checkpoint flags on the road
+
+| Flag | Position |
+| --- | --- |
+| Pass line (green) | Fixed at 5,100 m. |
+| Your average (blue) | Mean distance of all finished runs, frozen at the start of the run. |
+| Personal best (yellow) | Best distance so far, frozen at the start of the run. |
+| Full tank (red) | 7,000 m. |
+
+Flags sit at three different heights so they stay readable when two of them are close together.
+
+## Question data format
+
+```js
+{ id: "sp01", c: "speed", q: "question", a: ["correct", "wrong", "wrong", "wrong"], e: "why the correct answer is right" }
+```
+
+- **The first entry of `a` is always the correct answer.** Options are shuffled every time a question is shown.
+- `c` is the topic key; the labels are in `TOPICS` in `js/game.js`.
+- `sign: "B02"` shows the image of that sign. Codes are the file codes of the
+  Wikimedia Commons set ("RO road sign B02.svg"): A = warning, B = priority, C = prohibition, D = mandatory, F = direction,
+  G = information, P = additional panels, T = tourist, K = kilometre marker.
+- `f: 1 | 2 | 3` is how common the subject is (3 = core, 1 = rare). Missing means 3.
+- `scene: { cars: [...], signs: {...} }` shows an intersection diagram. Each car has `arm` (`N`, `E`, `S`, `W`
+  = where it comes from), `color` (`red`, `blue`, `yellow`, `tram`), `turn` (`straight`, `left`, `right`) and
+  optionally `me: true` for the player's car. `signs` maps an arm to a sign id.
+- Avoid answers like "all of the above": the order is random.
+
+To add questions, append objects to any file in `data/` (or add a new file and a `<script>` tag before
+`js/catalog.js`). Ids must be unique because saved progress is keyed by id.
+
+### Sign catalogue
+
+`data/signs-catalog.js` lists every sign as `[code, f, family, name, note, mode]`.
+`js/catalog.js` turns each line into a question:
+
+- default mode: "Ce semnificație are indicatorul din imagine?" with the official name as the correct
+  answer. The three wrong answers are names of other signs, taken first from look-alikes (`NEAR` in
+  `js/catalog.js`, for example left/right mirror pairs), then from the same family, then from the same
+  category. They are picked again on every page load.
+- mode `"c"`: for signs whose own text gives the name away (SPITAL, TAXI, tourist signs). The question
+  asks which category of signs it belongs to instead.
+- mode `"x"`: no generated question, because a hand-written one already covers the sign. The line stays
+  so the name can serve as a wrong answer elsewhere.
+
+Left out on purpose: variants that differ only by a number or by mirroring (the other speed limits,
+A39, the left-hand versions of the mandatory arrows), street-name and house-number plates, and a few
+direction signs whose only content is a town name.
+
+## Question selection
+
+Each run draws 7 questions by weighted random sampling without replacement. Three factors multiply:
+
+- history: never seen = 3, last answered wrong = 5, last answered right = 1, so mistakes come back
+  sooner and new material is preferred over known material;
+- how common the subject is (`FREQ_WEIGHT`): `f: 3` = 1, `f: 2` = 0.4, `f: 1` = 0.1, so core signs
+  such as "Oprire" or "Depășirea interzisă" are not drowned out by the many rare ones;
+- topic balance, only with "All topics" selected (`TOPIC_SHARE`): each topic gets a fixed share of the
+  draw no matter how many questions it holds: signs and signals 27%, priority 13%, manoeuvres 11%,
+  safety and first aid 11%, rules 8%, speed 7%, car and eco-driving 7%, parking 6%, penalties 6%,
+  lights 4%. Without it the roughly 320 sign questions would crowd out everything else. The shares
+  follow a rough estimate of the real exam's mix; no official per-chapter split is published.
+
+The frequency ratings are my own judgement of how often a sign is met on the road and in the exam.
+
+## Saved data
+
+Everything is stored in `localStorage` under the key `drumbun.v1`: run counts, total and best distance,
+streaks, pass count, per-question history (`seen[id] = [times seen, times wrong, last answer right 0/1]`)
+the mistakes list and the settings (timer, sound, cartoon text, topic). "Reset my stats" clears everything except the settings.
+Quitting a run mid-way does not count as a run, but answers already given still affect the answer streak
+and question history.
+
+## Sources and accuracy
+
+The questions are original, written from the Romanian traffic code (OUG 195/2002) and its
+implementing regulation (HG 1391/2006). They are **not** the official DGPCI exam database and no
+official question is copied. The bank has 584 questions: 341 hand-written and 243 generated from the
+sign catalogue.
+
+How the real exam differs: 26 questions in 30 minutes, at least 22 correct, and it stops at the fifth
+wrong answer. Each question has three options of which one, two or all three can be correct, and
+all correct ones must be ticked. This site uses four options with exactly one correct, as requested,
+so it trains the rules, not the multiple-answer format.
+
+### Research pass (December 2026)
+
+Texts read: OUG 195/2002 consolidated 27.03.2026, Legea 207/2026 (in force 6.11.2026), HG 1391/2006
+consolidated 19.07.2024, Codul penal art. 336 and 338, plus press summaries of commonly failed
+questions. The official DGPCI site could not be read automatically.
+
+Corrections made:
+
+- `pn10` not giving way to pedestrians on a crossing: 60 days' suspension (was 30).
+- `pn11` passing lowered or lowering railway barriers: 120 days (was 90).
+- `rl21` reflective clothing is required by law only for drivers of vehicles over 3.5 t; the
+  question now asks what is recommended for a car driver.
+
+Added: 82 questions on themes that come up repeatedly or are often answered wrong (police and
+priority-vehicle signals, the 30/50 km/h list incl. wet cobblestones, novice and trailer limits,
+tram overtaking, reversing and towing rules, stopping versus parking, the penalty-point ladder and
+suspension lengths, novice-driver rules, basic mechanics, first aid), plus 17 rule questions tied to
+signs (`sr`).
+
+Not verified against a legal text, so treat with care:
+
+- `rl02` 48 hours to declare a lost licence (confirmed only for the registration certificate).
+- `rl14` minimum tread depth 1.6 mm (technical norm, from secondary sources).
+- `pn04` refusing biological samples is a crime (Codul penal art. 337 was not retrieved).
+- First-aid and mechanics answers: standard teaching and press answer keys, not statute.
+- Sign names: taken from driving-school sites that reproduce the standard; the official annex is
+  image-only. The split of signs into common / less common / rare is my judgement.
+- The fine-point value in lei and its percentage of the minimum wage are deliberately not asked;
+  sources disagree.
+- Legea 207/2026 changed rules for motorcycles and mopeds (bus lanes, filtering past queues at up
+  to 20 km/h). The regulation may be updated to match; no question depends on those changes yet.
+
+Sanction details change more often than driving rules. If a number here disagrees with the current
+official text, the official text wins — fix the question in `data/`.
+
+## Road sign images
+
+Sign pictures are not drawn in code and are not stored in the project. They are the "RO road sign …"
+set on Wikimedia Commons, requested from there every time (`SignArt.url` in `js/signs.js`) and shown
+inside a rounded frame with a thick outline. 283 different images are used. In the intersection
+diagrams the same images are used at small size.
+
+- This is a deliberate choice: local copies were tried and dropped on request. Sign questions
+  therefore need an internet connection.
+- The address asks Commons for a 330 px wide rendering (120 px in diagrams). Commons only serves its
+  standard widths (20, 40, 60, 120, 250, 330, 500, 960 … px), so keep to those if you change it.
+- Commons refuses bulk downloads of the original files by scripts, which is one more reason to
+  load them one at a time in the browser.
+- Licence: most files are CC BY-SA 4.0 or 3.0, some public domain. The credit line with a link sits
+  in the footer of the home screen and must stay.
+
+## Design
+
+- Palette: grass-green page that continues the scene, cream cards, coral / yellow / green / blue accents, one ink colour (`#1b1640`)
+  for every outline. The six stat cards are filled with a pastel tint of their accent colour
+  (`color-mix` of the accent at 30% with cream).
+- Every shape has a 4–6 px ink outline. Everything is flat: no shadows and no thicker lower edge on
+  buttons; hover and press only change the fill.
+- "Cartoon text" (on by default) uses the rounded Nunito font. Off, `body[data-font="plain"]` swaps the
+  `--font` variable for the system font, including the labels drawn inside the scene.
+- The scene is one SVG with parallax layers (clouds, mountains, hills, roadside). 1 m of distance is
+  1.6 px of road.
+- Layout: the scene spans the full window width and stays pinned to the top during a run. The page
+  background is the same grass colour as the scene, so the question, the four options and the
+  explanation sit directly on the grass under the road (no card around the question).
+- `fit` in `js/scene.js` recomputes the SVG `viewBox` from the stage size on load and on resize: the road is
+  anchored to the bottom edge, extra height becomes sky, extra width shows more road ahead. On narrow
+  screens the car starts closer to the left edge.
+- The car faces right (long bonnet and headlight on the right, orange tail light on the left) and the
+  world scrolls left, so it always drives forward.
+- Sounds are synthesised with the Web Audio API; there are no audio files.
+- `prefers-reduced-motion` shortens the drive animation and switches particles off.
+
+## Keyboard
+
+- `1`–`4` or `A`–`D` pick an answer.
+- `Enter` or `Space` activates the focused button (Start, Next, Drive again).
+
+## Hosting on GitLab Pages
+
+`.gitlab-ci.yml` publishes the site with GitLab Pages: on every push to the default branch it copies
+`index.html`, `styles.css`, `js/` and `data/` into `public/`, which GitLab serves.
+All paths in the site are relative, so it works under the project's sub-address.
+
+To keep the site private: project visibility Private, then Settings → General → Visibility →
+Pages → "Only project members". Visitors must then sign in to GitLab with an account that is a
+member of the project.
+
+Saved stats live in each browser, so every device keeps its own.

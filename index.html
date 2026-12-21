@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drum Bun — Romanian driving theory road trip</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-screen="home">
+  <div class="app">
+    <section class="stage" aria-label="Road trip progress">
+      <svg id="scene" role="img" aria-label="A car driving along a road with checkpoint flags"></svg>
+      <div class="overlay">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <h1>Drum Bun</h1>
+        </div>
+        <div class="hud">
+          <div class="hud-pill hud-distance"><span id="hud-distance">0</span><small>m</small></div>
+          <div class="hud-dots" id="hud-dots" aria-hidden="true"></div>
+          <div class="hud-pill hud-streak" id="hud-streak-pill"><span class="flame" aria-hidden="true"></span><span id="hud-streak">0</span><small>streak</small></div>
+        </div>
+        <div class="toggles">
+          <button type="button" class="chip-btn" id="opt-timer" aria-pressed="true">Timer</button>
+          <button type="button" class="chip-btn" id="opt-sound" aria-pressed="true">Sound</button>
+          <button type="button" class="chip-btn" id="opt-font" aria-pressed="true">Cartoon text</button>
+        </div>
+      </div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <main class="field">
+      <section class="screen" id="home">
+        <div class="card hero">
+          <div class="hero-copy">
+            <h2>How far can you drive on 7 questions?</h2>
+            <p>Every correct answer sends the car down the road. Answer fast for a speed bonus, cross the pass line, and beat your own flags.</p>
+          </div>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-go" id="btn-start">Start run</button>
+            <button type="button" class="btn btn-plain" id="btn-mistakes">Mistakes run <span class="count" id="mistakes-count">0</span></button>
+          </div>
+        </div>
+
+        <div class="stats" id="stats"></div>
+
+        <div class="card topics-card">
+          <h3>Topic</h3>
+          <div class="topics" id="topics" role="radiogroup" aria-label="Question topic"></div>
+        </div>
+
+        <p class="fineprint">
+          Questions are written from the Romanian traffic code for practice and are not the official exam database.
+          Road sign images: <a class="credit" href="https://commons.wikimedia.org/wiki/Category:SVG_road_signs_in_Romania" target="_blank" rel="noopener">Wikimedia Commons contributors</a>, CC BY-SA 4.0.
+          <button type="button" class="link-btn" id="btn-reset">Reset my stats</button>
+        </p>
+      </section>
+
+      <section class="screen" id="game" hidden>
+        <div class="question-card">
+          <div class="q-head">
+            <span class="q-count" id="q-count"></span>
+            <span class="q-topic" id="q-topic"></span>
+            <button type="button" class="link-btn q-quit" id="btn-quit">Quit run</button>
+          </div>
+          <div class="fuel" id="fuel" aria-hidden="true"><div class="fuel-bar" id="fuel-bar"></div><span class="fuel-label" id="fuel-label"></span></div>
+          <div class="q-body">
+            <div class="q-media" id="q-media" hidden></div>
+            <p class="q-text" id="q-text" lang="ro"></p>
+          </div>
+          <div class="answers" id="answers" lang="ro"></div>
+          <div class="feedback" id="feedback" hidden aria-live="polite">
+            <div class="fb-head">
+              <strong id="fb-title"></strong>
+              <span id="fb-gain"></span>
+            </div>
+            <p class="fb-answer" id="fb-answer" lang="ro"></p>
+            <p class="fb-explain" id="fb-explain" lang="ro"></p>
+            <button type="button" class="btn btn-next" id="btn-next">Next question</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="results" hidden>
+        <div class="card result-card">
+          <p class="res-kicker" id="res-kicker"></p>
+          <div class="res-distance"><span id="res-distance">0</span><small>m</small></div>
+          <div class="badges" id="res-badges"></div>
+          <div class="res-grid" id="res-grid"></div>
+          <div class="res-actions">
+            <button type="button" class="btn btn-go" id="btn-again">Drive again</button>
+            <button type="button" class="btn btn-plain" id="btn-home">Back to garage</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Checkpoints</h3>
+          <ul class="checkpoints" id="res-checkpoints"></ul>
+        </div>
+        <div class="card">
+          <h3>Review</h3>
+          <ol class="review" id="res-review" lang="ro"></ol>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="data/questions-signs.js"></script>
+  <script src="data/questions-road.js"></script>
+  <script src="data/questions-driver.js"></script>
+  <script src="data/signs-catalog.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/signs.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
