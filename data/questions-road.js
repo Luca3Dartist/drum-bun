@@ -743,5 +743,101 @@ window.QUESTION_BANK.push(
     q: "Autoturismul a rămas în pană pe partea carosabilă. Unde instalați cele două triunghiuri reflectorizante?",
     a: ["Unul în fața și unul în spatele vehiculului, pe aceeași bandă de circulație", "Amândouă în spatele vehiculului, la 10 m unul de altul", "Unul pe plafonul vehiculului și unul în spate", "Câte unul pe fiecare margine a drumului"],
     e: "Triunghiurile se instalează în fața și în spatele vehiculului, pe aceeași bandă, la cel puțin 30 m de acesta. În traficul intens din localități pot fi așezate mai aproape sau chiar pe vehicul."
+  },
+  {
+    id: "sp26", c: "speed",
+    q: "În afara localităților circulați pe un drum pavat cu piatră cubică umedă. Care este viteza maximă admisă?",
+    a: ["50 km/h", "30 km/h", "70 km/h", "90 km/h"],
+    e: "Pe polei, gheață, zăpadă bătătorită, mâzgă sau piatră cubică umedă limita este de 30 km/h în localități și de 50 km/h în afara lor."
+  },
+  {
+    id: "sp27", c: "speed",
+    q: "În localitate circulați pe un drum cu denivelări, semnalizat ca atare. Care este viteza maximă admisă?",
+    a: ["30 km/h", "20 km/h", "40 km/h", "50 km/h"],
+    e: "Pe drumurile cu denivelări semnalizate ca atare limita este de 30 km/h în localități și de 50 km/h în afara lor."
+  },
+  {
+    id: "sp28", c: "speed",
+    q: "În localitate, din cauza ceții sau a ploii torențiale, vizibilitatea scade sub 100 m. Care este viteza maximă admisă?",
+    a: ["30 km/h", "50 km/h", "40 km/h", "20 km/h"],
+    e: "Când vizibilitatea este sub 100 m din cauza ceții, a ploii torențiale sau a ninsorii abundente, limita este de 30 km/h în localități și de 50 km/h în afara lor."
+  },
+  {
+    id: "sp29", c: "speed", f: 2,
+    q: "În localitate treceți pe lângă animale conduse pe partea carosabilă sau pe acostament. Care este viteza maximă admisă?",
+    a: ["30 km/h", "50 km/h", "40 km/h", "10 km/h"],
+    e: "La trecerea pe lângă animale conduse pe partea carosabilă sau pe acostament limita este de 30 km/h în localități și de 50 km/h în afara lor."
+  },
+  {
+    id: "sp30", c: "speed",
+    q: "În localitate intrați într-o curbă deosebit de periculoasă, semnalizată ca atare. Care este viteza maximă admisă?",
+    a: ["30 km/h", "50 km/h", "40 km/h", "20 km/h"],
+    e: "În curbele deosebit de periculoase semnalizate ca atare și în cele cu vizibilitate sub 50 m limita este de 30 km/h în localități și de 50 km/h în afara lor."
+  },
+  {
+    id: "sp31", c: "speed",
+    q: "În care dintre următoarele situații NU se aplică limita specială de 30 km/h în localități?",
+    a: ["Pe sectoarele de drum unde depășirea este interzisă", "La trecerea prin intersecțiile cu circulație nedirijată", "În curbele în care vizibilitatea este sub 50 m", "La schimbarea direcției de mers prin viraj"],
+    e: "Limita de 30 km/h se aplică în intersecții nedirijate, curbe periculoase sau fără vizibilitate, la viraje, pe lângă grupuri și animale, pe drum alunecos sau cu denivelări, în zona indicatoarelor „Copii” și „Accident” și la vizibilitate sub 100 m. Simpla interdicție de depășire nu o impune."
+  },
+  {
+    id: "sp32", c: "speed", f: 2,
+    q: "În afara localităților intrați în zona de acțiune a indicatorului „Accident”. Care este viteza maximă admisă?",
+    a: ["50 km/h", "30 km/h", "70 km/h", "90 km/h"],
+    e: "În zona indicatorului „Accident” limita este de 30 km/h în localități și de 50 km/h în afara lor, la fel ca în zona indicatorului „Copii” între orele 7 și 22."
+  },
+  {
+    id: "mv43", c: "moves",
+    q: "În care dintre următoarele intersecții este interzisă întoarcerea?",
+    a: ["În cele în care virajul la stânga este interzis", "În toate intersecțiile semaforizate", "În cele în care circulați pe drumul cu prioritate", "În cele fără marcaje pe carosabil"],
+    e: "Întoarcerea este interzisă în intersecțiile în care este interzis virajul la stânga și în cele în care ar fi nevoie de manevre înainte și înapoi."
+  },
+  {
+    id: "mv44", c: "moves",
+    q: "În care dintre următoarele intersecții este permisă depășirea?",
+    a: ["În cele cu circulație dirijată prin semafoare sau de polițist", "În cele cu circulație nedirijată", "În niciuna, depășirea este interzisă în orice intersecție", "Numai în cele din afara localităților"],
+    e: "Depășirea este interzisă în intersecțiile cu circulație nedirijată. În cele dirijate prin semnale luminoase sau de polițist este permisă, cu respectarea celorlalte reguli."
+  },
+  {
+    id: "mv45", c: "moves",
+    q: "Semaforul arată verde. În care situație vă este totuși interzis virajul la stânga?",
+    a: ["Când înaintea intersecției este instalat indicatorul „Înainte sau la dreapta”", "Când circulați pe o stradă cu sens unic", "Când este instalat indicatorul „Înainte sau la stânga”", "Când din sens opus nu vine niciun vehicul"],
+    e: "Culoarea verde permite trecerea, dar direcțiile rămân cele impuse de indicatoarele de obligare. „Înainte sau la dreapta” exclude virajul la stânga și întoarcerea."
+  },
+  {
+    id: "mv46", c: "moves",
+    q: "Din ce direcții trebuie să vă asigurați înainte de a începe o depășire?",
+    a: ["Atât din față, cât și din spate", "Numai din față", "Numai din spate", "Numai din dreapta"],
+    e: "Verificați că din sens opus nu vine nimeni pe distanța necesară și că din spate nimeni nu a început să vă depășească, apoi semnalizați."
+  },
+  {
+    id: "mv47", c: "moves",
+    q: "Aveți voie să circulați pe autostradă cu un autoturism care tractează o remorcă?",
+    a: ["Da, dacă ansamblul poate depăși viteza de 50 km/h", "Nu, remorcile sunt interzise pe autostradă", "Da, dar numai cu autorizație de la poliția rutieră", "Da, dar numai pe banda de urgență"],
+    e: "Pe autostradă sunt interzise vehiculele care nu pot depăși 50 km/h. Un autoturism cu remorcă poate circula, cu limita de viteză redusă cu 10 km/h."
+  },
+  {
+    id: "mv48", c: "moves",
+    q: "Care dintre următoarele vehicule NU are voie să circule pe autostradă?",
+    a: ["Tractorul agricol", "Motocicleta", "Autoturismul cu remorcă", "Autocarul"],
+    e: "Pe autostradă nu au voie pietonii, animalele, vehiculele cu tracțiune animală, bicicletele, mopedele, tractoarele și mașinile agricole autopropulsate, nici vehiculele care nu pot depăși 50 km/h."
+  },
+  {
+    id: "pk22", c: "parking",
+    q: "Unde este interzisă oprirea voluntară, chiar dacă nu există indicatorul „Oprirea interzisă”?",
+    a: ["În locul în care vehiculul oprit ar împiedica vizibilitatea asupra unui indicator sau a unui semafor", "Pe orice drum cu sens unic", "Pe sectoarele de drum neiluminate", "La mai puțin de 100 m de o intersecție"],
+    e: "Oprirea este interzisă acolo unde vehiculul ar ascunde un indicator sau un semnal luminos. Față de colțul intersecției distanța interzisă este de 25 m, nu de 100 m."
+  },
+  {
+    id: "pk23", c: "parking",
+    q: "Aveți voie să opriți voluntar pe un sector de drum pe care depășirea este interzisă?",
+    a: ["Nu, oprirea este interzisă acolo unde este interzisă depășirea", "Da, dacă opriți mai puțin de 5 minute", "Da, dacă aprindeți luminile de avarie", "Da, în afara localităților"],
+    e: "Pe sectoarele unde depășirea este interzisă, un vehicul oprit i-ar obliga pe ceilalți să îl ocolească, deci oprirea voluntară este și ea interzisă."
+  },
+  {
+    id: "pk24", c: "parking",
+    q: "Aveți voie să opriți voluntar într-o intersecție cu sens giratoriu?",
+    a: ["Nu, oprirea este interzisă în intersecții, inclusiv în cele cu sens giratoriu", "Da, pe inelul exterior, lângă bordură", "Da, dacă rămâneți la volan", "Da, în afara orelor de vârf"],
+    e: "Oprirea voluntară este interzisă în intersecții, inclusiv în cele cu sens giratoriu, și la mai puțin de 25 m de colțul intersecției."
   }
 );

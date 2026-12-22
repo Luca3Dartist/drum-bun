@@ -755,5 +755,149 @@ window.QUESTION_BANK.push(
     q: "Ce indică fumul negru emis de țeava de evacuare?",
     a: ["Arderea incompletă a combustibilului, deci consum mărit", "Motorul consumă ulei", "Lichidul de răcire pătrunde în cilindri", "Funcționarea normală a motorului la cald"],
     e: "Fumul negru arată un amestec prea bogat și o ardere incompletă, cu consum și poluare mai mari. Fumul albastru indică ulei ars, iar cel alb, dens, lichid de răcire ajuns în cilindri."
+  },
+  {
+    id: "rl35", c: "rules",
+    q: "În care dintre următoarele situații conducătorul unui autoturism nu este obligat să poarte centura de siguranță?",
+    a: ["Când execută manevra de mers înapoi sau când staționează", "Când circulă în localitate cu viteză redusă", "Când circulă noaptea pe drumuri libere", "Când autoturismul este echipat cu airbaguri"],
+    e: "Conducătorii de autoturisme sunt exceptați pe timpul mersului înapoi și în staționare. Mai sunt exceptate femeile în stare vizibilă de graviditate, persoanele cu certificat medical, conducătorii de taxi cu pasageri și instructorii sau examinatorii."
+  },
+  {
+    id: "rl36", c: "rules",
+    q: "În care dintre următoarele situații polițistul rutier reține certificatul de înmatriculare?",
+    a: ["Când sistemul de frânare este defect", "Când presiunea din anvelope este puțin sub cea recomandată", "Când închiderea centralizată a ușilor nu funcționează", "Când instalația de aer condiționat este defectă"],
+    e: "Certificatul se reține, printre altele, când frânele sunt defecte, direcția are uzuri peste limită, anvelopele sunt uzate peste limită, inspecția tehnică a expirat sau lipsește asigurarea RCA."
+  },
+  {
+    id: "rl37", c: "rules",
+    q: "Aveți voie să circulați cu un autovehicul ale cărui emisii poluante depășesc limita legală admisă?",
+    a: ["Nu, iar certificatul de înmatriculare se reține", "Da, până la următoarea inspecție tehnică periodică", "Da, dar numai în afara localităților", "Da, dacă plătiți o taxă de mediu"],
+    e: "Un autovehicul cu noxe sau zgomot peste limita legală nu are voie să circule pe drumurile publice, iar certificatul de înmatriculare se reține."
+  },
+  {
+    id: "rl38", c: "rules",
+    q: "Unde găsiți data până la care este valabilă inspecția tehnică periodică a autoturismului?",
+    a: ["În anexa certificatului de înmatriculare", "În polița de asigurare RCA", "În manualul tehnic al autoturismului", "Într-un document eliberat de atelierul de reparații"],
+    e: "Valabilitatea inspecției tehnice periodice este înscrisă în anexa certificatului de înmatriculare, pe care o aveți asupra dumneavoastră împreună cu certificatul."
+  },
+  {
+    id: "rl39", c: "rules",
+    q: "Certificatul de înmatriculare se reține și atunci când:",
+    a: ["Vehiculul nu are asigurare obligatorie de răspundere civilă (RCA) valabilă", "Vehiculul nu are asigurare facultativă CASCO", "Rezervorul de combustibil este aproape gol", "Conducătorul nu are asupra sa trusa de scule"],
+    e: "Lipsa asigurării RCA valabile atrage reținerea certificatului de înmatriculare, pe lângă amendă. Asigurarea CASCO este facultativă."
+  },
+  {
+    id: "rl40", c: "rules", f: 2,
+    q: "Aveți voie să circulați cu plăcuțe de înmatriculare care nu respectă standardul (alt format sau alte caractere)?",
+    a: ["Nu, iar certificatul de înmatriculare se reține", "Da, dacă numărul poate fi citit", "Da, dar numai în localitatea de domiciliu", "Da, timp de 30 de zile de la montare"],
+    e: "Plăcuțele cu numărul de înmatriculare trebuie să fie conforme cu standardul. Dacă nu sunt, vehiculul nu are voie să circule, iar certificatul de înmatriculare se reține."
+  },
+  {
+    id: "pn36", c: "penalties",
+    q: "Ce se întâmplă cu permisul de conducere dacă nu acordați prioritate pietonilor aflați regulamentar pe trecere?",
+    a: ["Este reținut, iar dreptul de a conduce se suspendă", "Rămâne la dumneavoastră, primiți doar avertisment", "Rămâne la dumneavoastră, primiți numai puncte de penalizare", "Este anulat definitiv"],
+    e: "Neacordarea priorității pietonilor aflați regulamentar în traversare se sancționează cu amendă și suspendarea dreptului de a conduce pentru 60 de zile, iar permisul este reținut pe loc."
+  },
+  {
+    id: "pn37", c: "penalties",
+    q: "Depășiți o coloană de vehicule oprite la o trecere la nivel cu calea ferată, intrând pe sensul opus. Ce sancțiune primiți?",
+    a: ["Amendă și suspendarea dreptului de a conduce", "Numai amendă", "Numai puncte de penalizare", "Reținerea certificatului de înmatriculare"],
+    e: "Depășirea coloanelor oprite la semafor sau la trecerea la nivel, cu intrarea pe sensul opus, se sancționează cu amendă și suspendarea dreptului de a conduce pentru 30 de zile."
+  },
+  {
+    id: "pn38", c: "penalties",
+    q: "De la ce depășire a vitezei maxime admise se suspendă dreptul de a conduce?",
+    a: ["De la mai mult de 50 km/h peste limită", "De la mai mult de 20 km/h peste limită", "De la mai mult de 30 km/h peste limită", "De la mai mult de 40 km/h peste limită"],
+    e: "Până la 50 km/h peste limită primiți amendă și puncte de penalizare. Peste 50 km/h permisul se suspendă 90 de zile, iar peste 70 km/h, 120 de zile."
+  },
+  {
+    id: "sf32", c: "safety",
+    q: "Care sunt semnele unei fracturi?",
+    a: ["Durere puternică și deformarea sau poziția nefirească a membrului", "Febră și transpirație abundentă", "Paloare și sete intensă, fără durere", "Tuse și respirație șuierătoare"],
+    e: "O fractură se recunoaște după durerea puternică, deformarea sau poziția nefirească a zonei și imposibilitatea de a o mișca. Membrul se imobilizează în poziția în care se află."
+  },
+  {
+    id: "sf33", c: "safety",
+    q: "În timpul resuscitării, victima își recapătă pulsul. Cum procedați?",
+    a: ["Încetați compresiile toracice și supravegheați victima până la sosirea ambulanței", "Continuați compresiile toracice încă cel puțin 10 minute", "Îi aplicați un bandaj strâns pe torace", "O ridicați în picioare pentru a-și reveni"],
+    e: "Compresiile toracice se fac numai cât timp inima nu bate. După revenirea pulsului le opriți, verificați respirația și supravegheați victima."
+  },
+  {
+    id: "sf34", c: "safety",
+    q: "Cum acordați primul ajutor în cazul unei entorse la gleznă?",
+    a: ["Nu lăsați victima să se sprijine pe picior, ridicați piciorul și aplicați un bandaj elastic", "Masați energic glezna pentru a pune articulația la loc", "Puneți victima să meargă, ca articulația să nu înțepenească", "Aplicați comprese fierbinți și trageți de picior"],
+    e: "La entorsă articulația se ține în repaus: fără sprijin pe picior, cu piciorul ridicat, bandaj elastic și, dacă se poate, comprese reci."
+  },
+  {
+    id: "sf35", c: "safety",
+    q: "Observați din timp o persoană în vârstă care traversează prin loc nepermis, în fața dumneavoastră. Cum procedați?",
+    a: ["Reduceți din timp viteza și luați toate măsurile pentru a evita lovirea ei", "Claxonați și semnalizați cu farurile ca să o opriți din traversare", "Vă continuați drumul, deoarece pietonul nu are prioritate", "O ocoliți prin față, mărind viteza"],
+    e: "Chiar dacă pietonul greșește, sunteți obligat să faceți tot ce se poate pentru a evita accidentul. Persoanele în vârstă se mișcă încet și reacționează imprevizibil."
+  },
+  {
+    id: "sf36", c: "safety",
+    q: "Circulați pe polei și un câine sare în fața autoturismului; impactul nu mai poate fi evitat. Cum procedați?",
+    a: ["Eliberați accelerația și țineți ferm volanul pe direcția de mers, fără manevre bruște", "Trageți brusc de volan pentru a-l ocoli", "Frânați brusc și virați spre acostament", "Accelerați și treceți pe sensul opus"],
+    e: "Pe polei, orice mișcare bruscă de volan sau de frână duce la derapaj și la un accident mai grav. Păstrați direcția și stabilizați autoturismul cu mișcări line."
+  },
+  {
+    id: "sf37", c: "safety",
+    q: "Care este cea mai vulnerabilă categorie de participanți la trafic?",
+    a: ["Pietonii, mai ales copiii și persoanele în vârstă", "Conducătorii de autocamioane", "Conducătorii începători", "Pasagerii din autobuze"],
+    e: "Pietonii nu au nicio protecție la impact, iar copiii și vârstnicii apreciază greu viteza și distanța. Din rândul lor provin cele mai multe victime."
+  },
+  {
+    id: "sf38", c: "safety",
+    q: "Ce înseamnă vigilența, în conducerea preventivă?",
+    a: ["Menținerea atenției fără întrerupere pe toată durata deplasării", "Evitarea oricărui conflict cu poliția rutieră", "Conducerea numai după ce ați mâncat și v-ați odihnit", "Folosirea permanentă a semnalelor sonore și luminoase"],
+    e: "Vigilența înseamnă să rămâneți atent tot drumul, pentru a observa din timp pericolele și a reacționa corect."
+  },
+  {
+    id: "sf39", c: "safety",
+    q: "Porniți de pe un loc de parcare de la marginea drumului, iar imediat în spatele dumneavoastră este parcat alt vehicul. Ce pericol există?",
+    a: ["Vizibilitatea în spate este redusă, iar cei care vin din urmă vă pot observa târziu semnalizarea", "Niciunul, deoarece aveți prioritate la plecarea de pe loc", "Vehiculele din sens opus nu vă pot vedea", "Vehiculul parcat poate porni odată cu dumneavoastră"],
+    e: "Vehiculul parcat vă ascunde de cei care vin din spate și vă ascunde pe ei. Semnalizați, ieșiți încet și acordați prioritate vehiculelor aflate în mers."
+  },
+  {
+    id: "sf40", c: "safety",
+    q: "Cum reduceți oboseala și tensiunea nervoasă pe un drum lung?",
+    a: ["Circulând cu viteză moderată, în ritm constant, și făcând pauze", "Luând medicamente calmante sau energizante", "Circulând cu aceeași viteză în localități și în afara lor", "Conducând mai repede, ca să ajungeți mai devreme"],
+    e: "Un ritm de mers constant, la viteză moderată, obosește cel mai puțin. Medicamentele calmante sau energizante vă pot afecta reacțiile."
+  },
+  {
+    id: "cr27", c: "car",
+    q: "Care sunt organele mobile ale mecanismului motor?",
+    a: ["Pistonul, segmenții, bolțul, biela, arborele cotit și volantul", "Blocul motor, cilindrii, chiulasa și carterul", "Radiatorul, pompa de apă și termostatul", "Roțile directoare și cele motoare"],
+    e: "Mecanismul motor (bielă-manivelă) are organe mobile, adică pistonul cu segmenții și bolțul, biela, arborele cotit și volantul, și organe fixe: blocul motor, cilindrii, chiulasa și carterul."
+  },
+  {
+    id: "cr28", c: "car", f: 2,
+    q: "Care sunt organele fixe ale mecanismului motor?",
+    a: ["Blocul motor, cilindrii, chiulasa și carterul", "Pistonul, biela și arborele cotit", "Supapele și arborele cu came", "Ambreiajul și cutia de viteze"],
+    e: "Organele fixe sunt blocul motor, cilindrii, chiulasa și carterul. Pistonul, biela, arborele cotit și volantul sunt organele mobile."
+  },
+  {
+    id: "cr29", c: "car",
+    q: "Ce reprezintă normele Euro (de exemplu Euro 4, Euro 5, Euro 6) ale unui autovehicul?",
+    a: ["Standardele europene care limitează emisiile poluante", "Clasele de consum de combustibil", "Țara din Uniunea Europeană în care a fost fabricat", "Nivelul de siguranță obținut la testele de impact"],
+    e: "Normele Euro sunt standardele de poluare ale Uniunii Europene. Cu cât cifra este mai mare, cu atât emisiile admise sunt mai mici."
+  },
+  {
+    id: "cr30", c: "car",
+    q: "Ce poate face ca motorul diesel al unui autoturism să emită fum în exces?",
+    a: ["Defecțiuni la instalația de injecție", "Rezervorul plin de combustibil", "Bușonul rezervorului strâns prea tare", "Presiunea prea mare din anvelope"],
+    e: "Injectoarele sau pompa de injecție defecte pulverizează prost motorina, care arde incomplet și produce fum mult."
+  },
+  {
+    id: "cr31", c: "car",
+    q: "Ce semne arată, de regulă, că bateria de acumulatori este descărcată?",
+    a: ["Farurile luminează tot mai slab, iar claxonul sună slab și întrerupt", "Motorul se supraîncălzește", "Volanul vibrează la viteză mare", "Fumul de evacuare devine albastru"],
+    e: "O baterie descărcată nu mai poate alimenta consumatorii: farurile pălesc, claxonul sună stins, iar demarorul rotește greu motorul."
+  },
+  {
+    id: "cr32", c: "car",
+    q: "Observați o defecțiune la mecanismul de direcție. Cum procedați?",
+    a: ["Apelați numai la un atelier specializat, cu personal calificat", "Vă continuați drumul, defecțiunea fiind cauzată de starea drumului", "O reparați singur, cu sculele din dotare", "Cereți sfatul unui cunoscut care a mai pățit așa ceva"],
+    e: "Direcția este vitală pentru siguranță. Orice defecțiune a ei se remediază numai într-un atelier specializat, iar cu direcția defectă nu se circulă."
   }
 );

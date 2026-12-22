@@ -26,6 +26,7 @@ Later requests, also built in:
 - A "Cartoon text" toggle, on by default.
 - Stat cards without the coloured side strip: the whole card is a pastel tint of its colour.
 - Question bank reviewed against research on the real exam (see "Sources and accuracy").
+- Topics from four official practice tests added as new questions (see "Official practice exam pass").
 
 ## How to open it
 
@@ -153,7 +154,7 @@ and question history.
 
 The questions are original, written from the Romanian traffic code (OUG 195/2002) and its
 implementing regulation (HG 1391/2006). They are **not** the official DGPCI exam database and no
-official question is copied. The bank has 584 questions: 341 hand-written and 243 generated from the
+official question is copied. The bank has 635 questions: 392 hand-written and 243 generated from the
 sign catalogue.
 
 How the real exam differs: 26 questions in 30 minutes, at least 22 correct, and it stops at the fifth
@@ -195,6 +196,41 @@ Not verified against a legal text, so treat with care:
 
 Sanction details change more often than driving rules. If a number here disagrees with the current
 official text, the official text wins — fix the question in `data/`.
+
+### Official practice exam pass (22 December 2026)
+
+Four practice tests on https://dgpci.mai.gov.ro/dlexam (category B, 104 questions, some repeated)
+were read in the app's browser. The user did the robot check and started each test; every question
+was then skipped without answering, so the site never showed which answers it counts as correct.
+The questions were used only as a list of topics. Nothing was copied: the 51 new questions are
+written in my own words from the traffic code, with four options and one correct answer.
+
+Added (ids `mk24`–`mk31`, `sr18`–`sr20`, `sp26`–`sp32`, `mv43`–`mv48`, `pk22`–`pk24`, `rl35`–`rl40`,
+`pn36`–`pn38`, `sf32`–`sf40`, `cr27`–`cr32`):
+
+- Level crossings: waiting for the red lights to go out after a train, the single-stripe panel.
+- Who may stop you: border police, army traffic marshals; official convoys; red versus blue lights.
+- Policeman facing you with an arm out; signs placed on the left; green light plus a mandatory
+  direction sign; a side street closed in both directions.
+- The rest of the 30/50 km/h list: wet cobblestones outside towns, bumps, fog in town, animals,
+  very dangerous bends, the "Accident" sign, and a "where does it NOT apply" question.
+- Turning round where left turns are banned, overtaking in controlled intersections, checking
+  front and back, trailers and tractors on the motorway.
+- Stopping where it hides a sign or light, where overtaking is banned, in roundabouts.
+- When the registration certificate is kept (brakes, emissions, RCA, plates), where the inspection
+  date is written, the seat-belt exception for reversing.
+- Fracture signs, pulse returning during resuscitation, ankle sprain, defensive-driving items,
+  moving and fixed engine parts, Euro norms, diesel smoke, flat battery, steering faults.
+
+Deliberately left out because the official answer could not be confirmed and the law is open to
+more than one reading: which defects ban a vehicle from the road besides emissions (cracked
+windscreen, one headlamp out), radar detectors versus jammers, whether an intersection with
+priority signs counts as "nedirijată" for overtaking, and the conditions under which a vehicle
+with a kept registration certificate may still be driven. Photo questions were not reproduced
+either; their topics (sign meanings, police signals, order of passage) are already covered by the
+sign catalogue and the intersection diagrams.
+
+To see the official answers one would have to submit answers in a test, which was not done.
 
 ## Road sign images
 

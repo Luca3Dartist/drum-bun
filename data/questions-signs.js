@@ -556,5 +556,71 @@ window.QUESTION_BANK.push(
     q: "Ale căror semnale de oprire sunteți obligat să le respectați, pe lângă cele ale polițistului rutier?",
     a: ["Ale agenților căilor ferate la trecerile la nivel și ale patrulelor școlare de circulație", "Ale oricărui pieton aflat pe trotuar", "Ale conducătorilor de taxi aflați în stație", "Numai ale polițistului rutier"],
     e: "Sunt obligatorii și semnalele polițiștilor de frontieră, ale îndrumătorilor de circulație ai armatei, ale agenților căilor ferate, ale personalului autorizat de la lucrări, ale patrulelor școlare și ale nevăzătorilor."
+  },
+  {
+    id: "mk24", c: "signs",
+    q: "La o trecere la nivel fără bariere, cu semnalizare luminoasă automată, tocmai a trecut un tren. Când aveți voie să traversați?",
+    a: ["După ce luminile roșii intermitente s-au stins", "Imediat ce a trecut ultimul vagon", "Când pornesc vehiculele de pe partea cealaltă a căii ferate", "După ce vă uitați în ambele părți, chiar dacă luminile roșii mai clipesc"],
+    e: "Cât timp luminile roșii clipesc, trecerea este interzisă, chiar dacă trenul a trecut: poate urma un al doilea tren. Traversați numai după stingerea lor."
+  },
+  {
+    id: "mk25", c: "signs",
+    q: "Înaintea unei treceri la nivel cu calea ferată vedeți un panou cu o singură bandă roșie oblică. La ce distanță este calea ferată?",
+    a: ["50 m", "100 m", "150 m", "25 m"],
+    e: "Panourile suplimentare se află la 150 m (trei benzi), 100 m (două benzi) și 50 m (o bandă) de calea ferată."
+  },
+  {
+    id: "mk26", c: "signs",
+    q: "Polițistul rutier stă cu fața spre dumneavoastră și ține un braț întins orizontal. Cum procedați?",
+    a: ["Opriți, deoarece veniți dintr-o direcție intersectată de brațul întins", "Vă continuați drumul, semnalul fiind adresat celor care vin din lateral", "Virați în direcția arătată de braț", "Măriți viteza pentru a elibera intersecția"],
+    e: "Brațul întins orizontal înseamnă „oprire” pentru cei care vin din fața și din spatele polițistului. Pot trece cei care circulă paralel cu brațul."
+  },
+  {
+    id: "mk27", c: "signs",
+    q: "Un indicator este instalat pe partea stângă a drumului, cu fața spre dumneavoastră. Trebuie să îl respectați?",
+    a: ["Da, îl respectă toți conducătorii care circulă pe sensul spre care este orientat", "Nu, indicatoarele de pe stânga se adresează sensului opus", "Numai dacă circulați pe banda de lângă axa drumului", "Numai dacă este repetat și pe partea dreaptă"],
+    e: "Indicatoarele se instalează de regulă pe dreapta, dar pot fi puse sau repetate pe stânga ori deasupra drumului. Semnificația lor este valabilă pe toată lățimea părții carosabile a sensului căruia i se adresează."
+  },
+  {
+    id: "mk28", c: "signs",
+    q: "Care dintre următoarele persoane vă poate opri regulamentar pe drumul public, pe lângă polițistul rutier?",
+    a: ["Polițistul de frontieră", "Inspectorul primăriei", "Conducătorul unei ambulanțe", "Examinatorul de la proba practică, aflat pe trotuar"],
+    e: "Sunteți obligat să opriți și la semnalele polițiștilor de frontieră, ale îndrumătorilor de circulație ai Ministerului Apărării Naționale, ale agenților căilor ferate, ale personalului de la lucrări, ale patrulelor școlare și ale nevăzătorilor."
+  },
+  {
+    id: "mk29", c: "signs",
+    q: "La semnalele căreia dintre următoarele persoane sunteți obligat să opriți?",
+    a: ["Ale îndrumătorului de circulație al Ministerului Apărării Naționale", "Ale agentului de pază al unui magazin", "Ale conducătorului unui autobuz aflat în stație", "Ale casierului de la stația de taxare"],
+    e: "Îndrumătorii de circulație ai Ministerului Apărării Naționale dirijează traficul la trecerea coloanelor militare, iar semnalele lor sunt obligatorii, ca și cele ale polițiștilor de frontieră."
+  },
+  {
+    id: "mk30", c: "signs",
+    q: "Un autovehicul al poliției, cu semnalele luminoase și sonore în funcțiune, însoțește o coloană oficială. Ce obligație aveți?",
+    a: ["Să opriți de îndată în afara părții carosabile sau cât mai aproape de bordură ori acostament, până trece coloana", "Să reduceți viteza și să vă continuați drumul pe lângă bordură", "Să părăsiți drumul pe prima stradă la dreapta", "Să vă alăturați coloanei, păstrând distanța"],
+    e: "La trecerea unei coloane oficiale însoțite de poliție opriți imediat, în afara părții carosabile sau, dacă nu se poate, cât mai aproape de bordură ori acostament, și porniți după ce a trecut toată coloana."
+  },
+  {
+    id: "mk31", c: "signs",
+    q: "Ce diferență există între semnalele luminoase roșii și cele albastre ale autovehiculelor cu regim prioritar, când sunt însoțite de semnale sonore?",
+    a: ["La roșu opriți imediat; la albastru reduceți viteza, circulați lângă marginea drumului și acordați prioritate", "La albastru opriți imediat; la roșu doar reduceți viteza", "Niciuna, în ambele cazuri este de ajuns să reduceți viteza", "La roșu acordați prioritate numai dacă autovehiculul vine din față"],
+    e: "Lumina roșie cu semnale sonore vă obligă să opriți imediat pe acostament sau cât mai aproape de marginea drumului. Lumina albastră cu semnale sonore vă obligă să reduceți viteza, să circulați cât mai aproape de margine și să acordați prioritate."
+  },
+  {
+    id: "sr18", c: "signs", sign: "C02",
+    q: "Strada din stânga dumneavoastră este semnalizată cu acest indicator. Aveți voie să virați la stânga pe ea?",
+    a: ["Nu, circulația este interzisă în ambele sensuri pe acea stradă", "Da, indicatorul interzice numai staționarea", "Da, dacă acordați prioritate celor din sens opus", "Da, restricția îi privește numai pe cei care ies de pe stradă"],
+    e: "Indicatorul „Circulația interzisă în ambele sensuri” închide strada pentru toate vehiculele, deci nu puteți schimba direcția de mers pentru a intra pe ea."
+  },
+  {
+    id: "sr19", c: "signs", sign: "D04-R",
+    q: "Semaforul arată verde, iar înaintea intersecției este instalat acest indicator. În ce direcții puteți merge?",
+    a: ["Numai înainte sau la dreapta", "În orice direcție, deoarece semaforul are întâietate față de indicator", "Numai la stânga", "Înainte, la dreapta și la stânga, dar fără întoarcere"],
+    e: "Semaforul stabilește când treceți, iar indicatorul de obligare stabilește încotro. Semnalele luminoase au întâietate numai față de indicatoarele de prioritate, nu și față de cele care impun direcția."
+  },
+  {
+    id: "sr20", c: "signs", sign: "A51",
+    q: "Vă apropiați de trecerea la nivel semnalizată cu acest indicator, iar luminile roșii se aprind și se sting alternativ. Cum procedați?",
+    a: ["Opriți fără a depăși indicatorul", "Reduceți viteza și treceți dacă nu vedeți trenul", "Opriți numai dacă auziți și semnalul sonor", "Treceți repede, înainte de sosirea trenului"],
+    e: "Luminile roșii intermitente interzic trecerea. Opriți înaintea indicatorului și așteptați stingerea lor, indiferent dacă vedeți sau nu trenul."
   }
 );
