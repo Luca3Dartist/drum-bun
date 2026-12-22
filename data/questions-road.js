@@ -839,5 +839,83 @@ window.QUESTION_BANK.push(
     q: "Aveți voie să opriți voluntar într-o intersecție cu sens giratoriu?",
     a: ["Nu, oprirea este interzisă în intersecții, inclusiv în cele cu sens giratoriu", "Da, pe inelul exterior, lângă bordură", "Da, dacă rămâneți la volan", "Da, în afara orelor de vârf"],
     e: "Oprirea voluntară este interzisă în intersecții, inclusiv în cele cu sens giratoriu, și la mai puțin de 25 m de colțul intersecției."
+  },
+  {
+    id: "pt22", c: "priority",
+    q: "Banda pe care circulați se termină și trebuie să vă continuați drumul pe banda din stânga. Ce obligație aveți?",
+    a: ["Să permiteți trecerea vehiculelor care circulă pe banda din stânga", "Să semnalizați, iar cei din spate sunt obligați să vă facă loc", "Să măriți viteza pentru a intra primul", "Să opriți și să așteptați semnalul unui polițist"],
+    e: "Când banda se sfârșește, cel care vrea să continue pe banda din stânga trebuie să lase mai întâi să treacă vehiculele care circulă deja pe acea bandă."
+  },
+  {
+    id: "mv49", c: "moves",
+    q: "Vreți să ieșiți dintr-un rând de vehicule staționate lângă bordură. Ce obligații aveți?",
+    a: ["Să semnalizați și să vă asigurați că puteți efectua manevra fără a-i pune în pericol pe ceilalți", "Numai să semnalizați, ceilalți fiind obligați să oprească", "Să claxonați și să porniți imediat", "Să aprindeți luminile de avarie și să ieșiți încet"],
+    e: "La intrarea într-un rând de vehicule staționate sau la ieșirea din el, semnalizați din timp și vă asigurați. Vehiculele aflate în mers au prioritate."
+  },
+  {
+    id: "mv50", c: "moves",
+    q: "Cât timp trebuie menținută semnalizarea schimbării direcției de mers?",
+    a: ["Pe toată durata manevrei", "Numai până la începerea manevrei", "Cel puțin 10 secunde", "Până când vă observă vehiculul din spate"],
+    e: "Semnalizarea începe din timp, cu cel puțin 50 m în localități și 100 m în afara lor, și se menține pe întreaga durată a manevrei."
+  },
+  {
+    id: "mv51", c: "moves", f: 2,
+    q: "Într-o intersecție circulă și tramvaie, iar între șina din dreapta și trotuar este loc numai pentru un singur rând de vehicule. Cum vă încadrați pentru a vira la stânga?",
+    a: ["Pe acel singur rând, lăsând liber traseul tramvaiului", "Pe linia tramvaiului", "Pe sensul opus, dacă este liber", "Virajul la stânga este interzis în această situație"],
+    e: "Când spațiul dintre șina din dreapta și trotuar nu permite circulația pe mai multe rânduri, toți conducătorii, indiferent de direcție, circulă pe un singur rând și lasă liber traseul tramvaiului."
+  },
+  {
+    id: "mv52", c: "moves", f: 2,
+    q: "În rampă există o bandă suplimentară pentru vehicule lente, iar viteza dumneavoastră este mai mică decât cea înscrisă pe indicator. Sunteți obligat să o folosiți?",
+    a: ["Da", "Nu, banda este numai pentru autocamioane", "Nu, este destinată vehiculelor mai rapide", "Numai pe timp de noapte"],
+    e: "Banda suplimentară din rampă este destinată vehiculelor care urcă mai încet decât viteza indicată. Dacă nu atingeți acea viteză, treceți pe ea și lăsați liberă banda obișnuită."
+  },
+  {
+    id: "pk25", c: "parking",
+    q: "Aveți voie să staționați în dreptul marcajului continuu care separă sensurile de circulație?",
+    a: ["Nu, dacă ceilalți conducători ar fi astfel obligați să treacă peste marcaj", "Da, oricând", "Nu, niciodată, indiferent de lățimea drumului", "Da, dar numai pe timp de zi"],
+    e: "Staționarea este interzisă în dreptul marcajului continuu atunci când vehiculul staționat i-ar obliga pe ceilalți să încalce marcajul pentru a-l ocoli."
+  },
+  {
+    id: "pt23", c: "priority",
+    q: "Bicicliștii și conducătorii vehiculelor cu tracțiune animală sunt obligați să acorde prioritate în orice situație?",
+    a: ["Nu, pierd prioritatea numai când semnalizarea sau regulile de circulație prevăd acest lucru", "Da, deoarece circulă cu viteză mică", "Da, pe drumurile județene și comunale", "Da, față de toate autovehiculele"],
+    e: "Regulile de prioritate sunt aceleași pentru toate vehiculele. O bicicletă sau o căruță care vine din dreapta într-o intersecție nedirijată are prioritate, la fel ca un autoturism."
+  },
+  {
+    id: "mv53", c: "moves",
+    q: "Biciclistul din fața dumneavoastră întinde orizontal brațul stâng. Ce intenție are?",
+    a: ["Să schimbe direcția de mers spre stânga sau să depășească", "Să oprească", "Să vă lase să îl depășiți", "Să vireze la dreapta"],
+    e: "Bicicliștii semnalizează cu brațul: stângul întins orizontal anunță virajul la stânga sau depășirea, dreptul întins orizontal virajul la dreapta, iar brațul balansat în plan vertical oprirea."
+  },
+  {
+    id: "mv54", c: "moves",
+    q: "Cine are voie să circule pe banda rezervată transportului public de persoane, semnalizată ca atare?",
+    a: ["Vehiculele de transport public de persoane și autovehiculele cu regim prioritar aflate în misiune", "Orice vehicul, dacă banda este liberă", "Autoturismele cu cel puțin trei persoane", "Orice vehicul, în afara orelor de vârf"],
+    e: "Banda rezervată este numai pentru transportul public de persoane. Pe ea mai pot circula autovehiculele cu regim de circulație prioritară, când se deplasează în misiuni urgente."
+  },
+  {
+    id: "mv55", c: "moves",
+    q: "Cum încheiați corect o depășire?",
+    a: ["Semnalizați și reveniți pe banda inițială după ce v-ați asigurat că nu îl stânjeniți pe cel depășit", "Reveniți imediat în fața vehiculului depășit, fără semnalizare", "Aprindeți luminile de avarie după revenire", "Claxonați și frânați în fața vehiculului depășit"],
+    e: "După depășire semnalizați și reveniți pe banda sau pe partea de drum pe care circulați înainte, numai când ați lăsat destul spațiu vehiculului depășit."
+  },
+  {
+    id: "mv56", c: "moves",
+    q: "Cum vă asigurați înainte de a merge înapoi cu autoturismul?",
+    a: ["Din față, din spate și din lateral", "Numai în oglinda retrovizoare interioară", "Claxonând de două ori", "Aprinzând lumina de ceață din spate"],
+    e: "La mersul înapoi verificați tot spațiul din jurul vehiculului. Dacă vizibilitatea în spate este împiedicată, cereți unei persoane aflate afară să vă dirijeze."
+  },
+  {
+    id: "mv57", c: "moves", f: 2,
+    q: "Drumul are cel mult două benzi pe sens și o a treia bandă, lângă axa drumului, pe care se află linia tramvaiului. Aveți voie să folosiți banda cu linia de tramvai?",
+    a: ["Da, cu obligația de a lăsa liberă calea tramvaiului la apropierea acestuia", "Nu, niciodată", "Da, dar numai pentru a opri", "Da, și tramvaiul trebuie să aștepte în spatele dumneavoastră"],
+    e: "Pe astfel de drumuri puteți folosi banda pe care este amplasată linia tramvaiului, dar trebuie să o eliberați când se apropie tramvaiul."
+  },
+  {
+    id: "pk26", c: "parking", f: 2,
+    q: "Aveți voie să lăsați peste noapte remorca autoturismului staționată pe partea carosabilă?",
+    a: ["Nu, staționarea remorcilor pe partea carosabilă în timpul nopții este interzisă", "Da, dacă are catadioptri", "Da, dacă este lângă bordură", "Da, deoarece remorca nu este autovehicul"],
+    e: "În timpul nopții este interzisă staționarea pe partea carosabilă a remorcilor, tractoarelor, mopedelor, bicicletelor și utilajelor autopropulsate."
   }
 );

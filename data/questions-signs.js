@@ -622,5 +622,23 @@ window.QUESTION_BANK.push(
     q: "Vă apropiați de trecerea la nivel semnalizată cu acest indicator, iar luminile roșii se aprind și se sting alternativ. Cum procedați?",
     a: ["Opriți fără a depăși indicatorul", "Reduceți viteza și treceți dacă nu vedeți trenul", "Opriți numai dacă auziți și semnalul sonor", "Treceți repede, înainte de sosirea trenului"],
     e: "Luminile roșii intermitente interzic trecerea. Opriți înaintea indicatorului și așteptați stingerea lor, indiferent dacă vedeți sau nu trenul."
+  },
+  {
+    id: "mk32", c: "signs",
+    q: "Polițistul care dirijează circulația rotește vioi brațul. Ce vă cere?",
+    a: ["Să măriți viteza de deplasare", "Să reduceți viteza", "Să opriți imediat", "Să virați la dreapta"],
+    e: "Rotirea vioaie a brațului înseamnă mărirea vitezei vehiculelor și grăbirea traversării de către pietoni. Balansarea brațului pe verticală, cu palma spre sol, cere reducerea vitezei."
+  },
+  {
+    id: "mk33", c: "signs", f: 2,
+    q: "Ce rol are un marcaj rezonator aplicat la marginea benzii sau între sensuri?",
+    a: ["Produce zgomot și vibrații când este călcat, avertizându-vă că părăsiți partea de drum destinată sensului dumneavoastră", "Anunță că zona este supravegheată cu aparate radar", "Arată locul în care parcarea este permisă", "Obligă la reducerea vitezei la 30 km/h"],
+    e: "Marcajele rezonatoare au un relief care face roțile să vibreze și să producă zgomot. Astfel simțiți imediat că ați depășit zona de carosabil marcată pentru sensul dumneavoastră de mers."
+  },
+  {
+    id: "mk34", c: "signs",
+    q: "După ce a ținut brațele întinse orizontal, polițistul le coboară și rămâne în aceeași poziție. Ce înseamnă poziția lui pentru cei care vin din fața sau din spatele său?",
+    a: ["Oprire", "Permisiunea de a trece", "Reducerea vitezei", "Nu are nicio semnificație"],
+    e: "După semnalul cu brațele întinse orizontal, polițistul poate coborî brațele. Poziția corpului său înseamnă în continuare oprire pentru cei care vin din față ori din spate."
   }
 );

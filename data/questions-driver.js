@@ -899,5 +899,209 @@ window.QUESTION_BANK.push(
     q: "Observați o defecțiune la mecanismul de direcție. Cum procedați?",
     a: ["Apelați numai la un atelier specializat, cu personal calificat", "Vă continuați drumul, defecțiunea fiind cauzată de starea drumului", "O reparați singur, cu sculele din dotare", "Cereți sfatul unui cunoscut care a mai pățit așa ceva"],
     e: "Direcția este vitală pentru siguranță. Orice defecțiune a ei se remediază numai într-un atelier specializat, iar cu direcția defectă nu se circulă."
+  },
+  {
+    id: "rl41", c: "rules",
+    q: "Ce vă este interzis în legătură cu geamurile autovehiculului?",
+    a: ["Să aplicați pe parbriz, lunetă sau geamurile laterale folii neomologate care reduc vizibilitatea", "Să folosiți parasolarele din dotare", "Să montați ștergător pe lunetă", "Să deschideți geamurile în timpul mersului"],
+    e: "Foliile și tratamentele chimice care restrâng sau estompează vizibilitatea sunt interzise pe parbriz, lunetă și geamurile laterale. Fac excepție numai cele omologate și marcate corespunzător."
+  },
+  {
+    id: "rl42", c: "rules", f: 2,
+    q: "Alt conducător v-a tăiat calea. Aveți voie să îi adresați injurii sau gesturi obscene?",
+    a: ["Nu, legea le interzice conducătorilor de vehicule", "Da, dacă el a greșit primul", "Da, dacă nu opriți vehiculul", "Numai gesturi, nu și cuvinte"],
+    e: "Conducătorilor de vehicule le este interzis să săvârșească acte sau gesturi obscene, să profereze injurii ori să adreseze expresii jignitoare sau vulgare celorlalți participanți la trafic."
+  },
+  {
+    id: "rl43", c: "rules",
+    q: "Ce remorcă puteți tracta cu permisul de categoria B, fără alte condiții?",
+    a: ["O remorcă a cărei masă maximă autorizată nu depășește 750 kg", "Orice remorcă, indiferent de masă", "Niciuna, este nevoie întotdeauna de categoria BE", "O remorcă de cel mult 3.500 kg"],
+    e: "La autovehiculul din categoria B se poate atașa o remorcă de cel mult 750 kg. Pentru remorci mai grele se aplică limite pentru ansamblu, iar peste ele este nevoie de categoria BE."
+  },
+  {
+    id: "pn39", c: "penalties", f: 2,
+    q: "Care dintre următoarele bunuri sunt supuse confiscării, potrivit legii circulației?",
+    a: ["Mijloacele speciale de avertizare luminoasă și sonoră deținute și folosite ilegal", "Portbagajul suplimentar montat pe autoturism", "Triunghiurile reflectorizante deteriorate", "Roata de rezervă uzată"],
+    e: "Girofarurile și sirenele montate pe alte vehicule decât cele care au acest drept se confiscă. La fel se întâmplă cu dispozitivele care perturbă aparatele de supraveghere a traficului."
+  },
+  {
+    id: "pn40", c: "penalties",
+    q: "Ce reprezintă participarea, în calitate de conducător, la întreceri neautorizate pe drumurile publice?",
+    a: ["Infracțiune", "Contravenție sancționată numai cu amendă", "Contravenție sancționată cu puncte de penalizare", "Nu este sancționată dacă drumul este liber"],
+    e: "Participarea la întreceri neautorizate pe drumurile publice este infracțiune prevăzută de Codul penal și se pedepsește cu închisoare sau cu amendă penală."
+  },
+  {
+    id: "pn41", c: "penalties",
+    q: "Ce reprezintă conducerea unui autovehicul sub influența unor substanțe psihoactive, cum sunt drogurile?",
+    a: ["Infracțiune", "Contravenție sancționată cu amendă", "Contravenție sancționată cu 6 puncte de penalizare", "Abatere sancționată numai cu avertisment"],
+    e: "Conducerea sub influența substanțelor psihoactive este infracțiune, indiferent de cantitate, și se pedepsește cu închisoare."
+  },
+  {
+    id: "pn42", c: "penalties", f: 2,
+    q: "Polițistul constată că permisul dumneavoastră de conducere este deteriorat ori prezintă ștersături sau adăugiri. Ce măsură ia?",
+    a: ["Reține permisul", "Aplică numai un avertisment verbal", "Anulează permisul pe loc", "Nu ia nicio măsură"],
+    e: "Permisul de conducere se reține când este deteriorat ori prezintă modificări, ștersături sau adăugiri. Titularul trebuie să solicite un permis nou."
+  },
+  {
+    id: "pn43", c: "penalties", f: 2,
+    q: "În care dintre următoarele situații polițistul rutier poate dispune imobilizarea vehiculului?",
+    a: ["Când conducătorul refuză să se legitimeze", "Când lipsește trusa medicală de prim ajutor", "Când lipsesc triunghiurile reflectorizante", "Când autoturismul este murdar"],
+    e: "Imobilizarea se dispune, printre altele, când conducătorul refuză să se legitimeze ori când starea tehnică a vehiculului pune în pericol circulația, deteriorează drumul sau afectează mediul."
+  },
+  {
+    id: "sf41", c: "safety",
+    q: "Intrați cu viteză prea mare într-o curbă la stânga. Spre ce parte tinde să derapeze autoturismul?",
+    a: ["Spre dreapta, către exteriorul curbei", "Spre stânga, către interiorul curbei", "Înapoi, pe direcția din care vine", "Autoturismul nu poate derapa în curbă"],
+    e: "Forța centrifugă împinge vehiculul spre exteriorul curbei. Într-o curbă la stânga, autoturismul tinde să iasă spre dreapta, de aceea reduceți viteza înainte de curbă."
+  },
+  {
+    id: "sf42", c: "safety",
+    q: "În ce ordine se acordă primul ajutor unei victime cu mai multe leziuni?",
+    a: ["Respirația și masajul cardiac, oprirea hemoragiei, pansarea rănilor, imobilizarea fracturilor", "Imobilizarea fracturilor, pansarea rănilor, oprirea hemoragiei, respirația", "Pansarea rănilor, imobilizarea fracturilor, respirația, oprirea hemoragiei", "Ordinea nu are importanță"],
+    e: "Mai întâi se restabilesc respirația și circulația, apoi se oprește hemoragia. Abia după aceea se pansează rănile și se imobilizează fracturile."
+  },
+  {
+    id: "sf43", c: "safety",
+    q: "Un autobuz a oprit în stație, în fața dumneavoastră. La ce pericol trebuie să vă așteptați?",
+    a: ["Unii călători pot traversa prin fața autobuzului fără să se asigure", "Autobuzul va merge înapoi", "Șoferul autobuzului va deschide capota", "Nu există niciun pericol"],
+    e: "Călătorii care coboară traversează adesea prin fața autobuzului, de unde nu pot fi văzuți. Reduceți viteza și fiți gata să opriți."
+  },
+  {
+    id: "sf44", c: "safety", f: 2,
+    q: "Circulați în spatele unui camion cu remorcă ce semnalizează dreapta pentru a intra pe o stradă îngustă. La ce vă așteptați?",
+    a: ["Camionul se va deplasa mai întâi spre stânga, din cauza gabaritului", "Camionul va vira strâns, lângă bordură, ca un autoturism", "Camionul va mări viteza înainte de viraj", "Camionul va opri și va renunța la viraj"],
+    e: "Vehiculele lungi au nevoie de spațiu pentru a vira și se deschid mai întâi spre stânga. Nu încercați să vă strecurați prin dreapta lor."
+  },
+  {
+    id: "sf45", c: "safety",
+    q: "Vă apropiați de o intersecție fără indicatoare, iar vehiculele staționate vă blochează vizibilitatea în ambele părți. Cum procedați?",
+    a: ["Intrați încet în intersecție, cu atenție sporită, gata să opriți", "Traversați cât mai repede", "Claxonați și treceți fără să încetiniți", "Aprindeți luminile de drum și treceți"],
+    e: "Fără vizibilitate, înaintați foarte încet până când vedeți drumul transversal, fiind pregătit să opriți pentru vehiculele care au prioritate."
+  },
+  {
+    id: "cr33", c: "car", f: 2,
+    q: "Ce proprietate a uleiului de motor arată cât de ușor curge și cât de bine unge piesele?",
+    a: ["Vâscozitatea", "Culoarea", "Mirosul", "Cantitatea de spumă"],
+    e: "Vâscozitatea este principala calitate a uleiului de motor. Ea trebuie să corespundă indicațiilor producătorului, pentru ca uleiul să ungă bine atât la rece, cât și la cald."
+  },
+  {
+    id: "cr34", c: "car", f: 2,
+    q: "Termostatul este defect, iar motorul funcționează mult timp sub temperatura normală. Ce efect are acest lucru?",
+    a: ["Crește consumul de combustibil", "Scade consumul de combustibil", "Se blochează pompa de apă", "Se descarcă bateria"],
+    e: "Un motor care nu ajunge la temperatura de regim arde mai mult combustibil și se uzează mai repede. Termostatul defect trebuie înlocuit."
+  },
+  {
+    id: "cr35", c: "car", f: 2,
+    q: "Care este o defecțiune frecventă a instalației de răcire a motorului?",
+    a: ["Slăbirea sau ruperea curelei care antrenează pompa de apă și ventilatorul", "Uzura plăcuțelor de frână", "Descărcarea bateriei", "Presiunea prea mare din anvelope"],
+    e: "Dacă cureaua de antrenare slăbește sau se rupe, pompa de apă nu mai circulă lichidul, iar motorul se supraîncălzește."
+  },
+  {
+    id: "rl44", c: "rules", f: 2,
+    q: "Autoturismul a suferit într-un accident avarii grave la sistemul de frânare sau la mecanismul de direcție. Ce trebuie făcut înainte de a circula din nou cu el?",
+    a: ["O nouă inspecție tehnică periodică, după reparație", "Nimic în plus, dacă inspecția tehnică este încă în termen", "Numai spălarea și vopsirea caroseriei", "O nouă înmatriculare"],
+    e: "Vehiculele cu avarii grave la frâne, direcție sau structura de rezistență pot fi repuse în circulație numai după reparare și o nouă inspecție tehnică, chiar dacă cea veche nu a expirat."
+  },
+  {
+    id: "rl45", c: "rules",
+    q: "Ați fost oprit regulamentar de un polițist rutier. Cum procedați după ce ați oprit?",
+    a: ["Rămâneți în vehicul, cu mâinile pe volan, și urmați indicațiile polițistului", "Coborâți imediat și mergeți spre polițist cu documentele", "Coborâți pentru a afla ce abatere ați comis", "Porniți din nou dacă polițistul întârzie"],
+    e: "După oprire, conducătorul rămâne în vehicul, cu mâinile pe volan, iar pasagerii nu deschid portierele. Coborâți numai dacă polițistul vă cere acest lucru."
+  },
+  {
+    id: "rl46", c: "rules", f: 2,
+    q: "Când aveți voie să intrați cu autoturismul într-o zonă pietonală?",
+    a: ["Dacă locuiți în zonă sau prestați servicii publice „din poartă în poartă” și nu aveți altă cale de acces", "Oricând, dacă aveți luminile aprinse", "Dacă parcarea din apropiere este plină", "Pe timp de noapte, când nu sunt pietoni"],
+    e: "În zona pietonală pot intra numai cei care locuiesc acolo sau prestează servicii publice din poartă în poartă, fără altă posibilitate de acces. Circulați cu cel mult 5 km/h și nu stânjeniți pietonii."
+  },
+  {
+    id: "rl47", c: "rules",
+    q: "Sunteți implicat într-un accident. În ce caz aveți voie să schimbați poziția vehiculului?",
+    a: ["Când accidentul s-a soldat numai cu avarii, fără victime", "După ce ați acordat primul ajutor victimelor", "După ce ați anunțat poliția, chiar dacă sunt victime", "În niciun caz"],
+    e: "La accidentele numai cu pagube materiale, vehiculele se scot imediat de pe partea carosabilă. Dacă există victime, poziția vehiculelor și urmele nu se modifică fără încuviințarea poliției."
+  },
+  {
+    id: "pn44", c: "penalties", f: 2,
+    q: "Care dintre următoarele este o sancțiune contravențională complementară?",
+    a: ["Aplicarea punctelor de penalizare", "Amenda penală", "Închisoarea", "Munca în folosul comunității"],
+    e: "Sancțiunile contravenționale principale sunt avertismentul și amenda. Cele complementare sunt punctele de penalizare, suspendarea dreptului de a conduce, confiscarea, imobilizarea vehiculului și radierea din oficiu."
+  },
+  {
+    id: "sf46", c: "safety",
+    q: "Care este poziția corectă la volan?",
+    a: ["Așezat comod, cu capul în dreptul tetierei și cu ambele mâini pe volan, în poziția „zece și zece”", "Cât mai aproape de parbriz, cu volanul strâns puternic", "Cu spătarul mult înclinat pe spate și o mână pe schimbător", "Cu scaunul cât mai departe, cu brațele complet întinse"],
+    e: "O poziție comodă, cu spatele sprijinit, capul în dreptul tetierei și ambele mâini pe volan vă permite să reacționați rapid și vă obosește mai puțin."
+  },
+  {
+    id: "sf47", c: "safety",
+    q: "De la ce viteză de impact există risc de accidentare dacă nu purtați centura de siguranță?",
+    a: ["Chiar și de la aproximativ 20 km/h", "Numai de la peste 60 km/h", "Numai de la peste 90 km/h", "Nu există risc în localități"],
+    e: "Fără centură, corpul este proiectat în volan sau în parbriz chiar și la viteze mici. De aceea centura se poartă și pe drumuri scurte, în localitate."
+  },
+  {
+    id: "sf48", c: "safety",
+    q: "Constatați că nu mai vedeți bine. Cum procedați?",
+    a: ["Evitați să conduceți până la consultul medicului specialist și îi urmați recomandările", "Conduceți numai cu luminile de drum aprinse", "Conduceți mai aproape de vehiculul din față", "Conduceți numai noaptea, când traficul este mai redus"],
+    e: "Vederea este esențială la volan. Orice problemă se verifică la medicul specialist, iar ochelarii sau lentilele prescrise se poartă întotdeauna când conduceți."
+  },
+  {
+    id: "sf49", c: "safety", f: 2,
+    q: "Gura victimei rămâne încleștată. Cum îi faceți respirație artificială?",
+    a: ["Prin nasul victimei", "Prin gura închisă", "Nu se mai poate face respirație artificială", "Prin apăsarea abdomenului"],
+    e: "Când gura nu poate fi deschisă, se folosește metoda „gură la nas”: se suflă aer prin nările victimei, ținându-i gura închisă."
+  },
+  {
+    id: "sf50", c: "safety",
+    q: "Din sens opus, un vehicul aflat în depășire nu mai poate reveni pe banda sa. Cum procedați?",
+    a: ["Reduceți viteza și vă retrageți cât mai mult spre dreapta", "Vă mențineți viteza, deoarece aveți dreptate", "Semnalizați cu farurile și accelerați", "Treceți pe sensul opus"],
+    e: "Chiar dacă celălalt a greșit, evitați impactul frontal: încetiniți și faceți-i loc spre dreapta. Conduita preventivă înseamnă să preveniți accidentul, nu să aveți dreptate."
+  },
+  {
+    id: "sf51", c: "safety",
+    q: "Este recomandat să țineți obiecte pe podeaua autoturismului, în zona conducătorului?",
+    a: ["Nu, deoarece se pot rostogoli sub pedale", "Da, dacă sunt mici", "Da, dacă nu este loc în altă parte", "Da, dacă sunt ușoare"],
+    e: "Un obiect ajuns sub pedala de frână vă poate împiedica să frânați. Obiectele se țin în portbagaj sau în compartimentele de depozitare."
+  },
+  {
+    id: "sf52", c: "safety", f: 2,
+    q: "După ce se apreciază gravitatea unei hemoragii?",
+    a: ["După cantitatea de sânge pierdut", "După culoarea sângelui", "După vârsta victimei", "După locul accidentului"],
+    e: "Cu cât se pierde mai mult sânge, cu atât starea victimei este mai gravă. De aceea hemoragiile puternice se opresc înaintea altor îngrijiri."
+  },
+  {
+    id: "sf53", c: "safety", f: 2,
+    q: "Cum opriți o hemoragie nazală?",
+    a: ["Victima își strânge nările 5-10 minute, cu capul ușor aplecat înainte", "Victima stă culcată pe spate, cu capul lăsat pe spate", "Victima ridică mâna dreaptă", "Se introduce apă în nas"],
+    e: "Nările se comprimă câteva minute, iar capul stă ușor aplecat înainte. Cu capul pe spate, sângele se scurge în gât și poate fi înghițit sau aspirat."
+  },
+  {
+    id: "sf54", c: "safety", f: 2,
+    q: "În fața dumneavoastră circulă un tractor cu remorci, pe ultima scriind „FĂRĂ SEMNALIZARE”. Vă apropiați de o intersecție și vreți să îl depășiți. Cum procedați?",
+    a: ["Așteptați să treceți de intersecție, apoi depășiți", "Depășiți imediat, deoarece tractorul merge încet", "Depășiți accelerând puternic", "Depășiți prin dreapta"],
+    e: "Nu puteți ști dacă tractorul va vira, pentru că nu poate semnaliza. Rămâneți în spatele lui până după intersecție."
+  },
+  {
+    id: "sf55", c: "safety",
+    q: "O minge sare pe carosabil dintre mașinile parcate. Cum procedați?",
+    a: ["Reduceți viteza și vă pregătiți să opriți", "Vă continuați drumul, mingea nu este un pericol", "Opriți numai dacă mingea rămâne pe carosabil", "Claxonați și accelerați"],
+    e: "După o minge apare de multe ori un copil care aleargă după ea fără să se asigure. Încetiniți și fiți gata să opriți."
+  },
+  {
+    id: "cr36", c: "car",
+    q: "Ce rol are uleiul de motor?",
+    a: ["Reduce uzura, formând o peliculă de lubrifiant între piesele aflate în mișcare", "Răcește aerul din habitaclu", "Mărește puterea motorului", "Curăță filtrul de aer"],
+    e: "Uleiul unge piesele în mișcare, micșorând frecarea și uzura. În plus, ajută la răcirea și la curățarea motorului."
+  },
+  {
+    id: "cr37", c: "car", f: 2,
+    q: "După ce criteriu se alege benzina pentru motorul cu aprindere prin scânteie?",
+    a: ["Cifra octanică", "Cifra cetanică", "Culoarea", "Mirosul"],
+    e: "Cifra octanică arată rezistența benzinei la detonație și trebuie să fie cea indicată de producătorul autoturismului. Cifra cetanică este caracteristică motorinei."
+  },
+  {
+    id: "cr38", c: "car",
+    q: "Când crește foarte mult uzura anvelopelor?",
+    a: ["La demarări și frânări bruște, specifice unui stil agresiv de conducere", "La mers constant, cu viteză moderată", "Când conduceți preventiv", "Când anvelopele au presiunea corectă"],
+    e: "Demarările în forță, frânările bruște și virajele luate cu viteză tocesc rapid anvelopele. Condusul lin le prelungește durata de folosire."
   }
 );

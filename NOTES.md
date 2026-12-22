@@ -1,4 +1,4 @@
-# Drum Bun — project notes
+# Drivellion — project notes
 
 The code has no comments by request. Everything worth explaining lives here.
 
@@ -27,6 +27,9 @@ Later requests, also built in:
 - Stat cards without the coloured side strip: the whole card is a pastel tint of its colour.
 - Question bank reviewed against research on the real exam (see "Sources and accuracy").
 - Topics from four official practice tests added as new questions (see "Official practice exam pass").
+- Topics from fifteen more official practice tests added (see "Second official practice exam pass").
+- The site is called Drivellion (it was Drum Bun). Only the visible title changed: the storage keys,
+  the cookie, the Gist file name and the repository keep the old name so no progress is lost.
 
 ## How to open it
 
@@ -154,7 +157,7 @@ and question history.
 
 The questions are original, written from the Romanian traffic code (OUG 195/2002) and its
 implementing regulation (HG 1391/2006). They are **not** the official DGPCI exam database and no
-official question is copied. The bank has 635 questions: 392 hand-written and 243 generated from the
+official question is copied. The bank has 685 questions: 442 hand-written and 243 generated from the
 sign catalogue.
 
 How the real exam differs: 26 questions in 30 minutes, at least 22 correct, and it stops at the fifth
@@ -231,6 +234,44 @@ either; their topics (sign meanings, police signals, order of passage) are alrea
 sign catalogue and the intersection diagrams.
 
 To see the official answers one would have to submit answers in a test, which was not done.
+
+### Second official practice exam pass (22 December 2026)
+
+Fifteen more practice tests were read the same way: nine, then six (the robot check became too slow
+to do more). That is 390 questions, 323 of them distinct: 201 text questions and 122 with a photo.
+As before, every question was skipped without answering and nothing was copied. A small logger
+kept the question texts in the page while the tests were stepped through; its data was deleted
+from the exam site afterwards.
+
+Most topics were already in the bank. The 50 new questions (ids `mk32`–`mk34`, `pt22`–`pt23`,
+`mv49`–`mv57`, `pk25`–`pk26`, `rl41`–`rl47`, `pn39`–`pn44`, `sf41`–`sf55`, `cr33`–`cr38`) cover:
+
+- Police signals: brisk rotation of the arm, the body position after the arms are lowered;
+  rumble-strip markings.
+- Lane ending, cyclists and carts having normal priority, a cyclist's arm signal.
+- Leaving a row of parked cars, keeping the indicator on for the whole manoeuvre, ending an
+  overtake, checking all round before reversing, the bus lane, the slow-vehicle lane on a ramp,
+  intersections with trams and room for one row, the tram lane next to the axis.
+- Parking beside a continuous line, trailers left on the carriageway at night.
+- Window foils, insults and gestures, category B with a 750 kg trailer, a new inspection after
+  serious brake or steering damage, staying in the car when stopped by police, entering a
+  pedestrian zone, moving the vehicle after a damage-only accident.
+- Confiscation, illegal races, driving on drugs, a damaged licence, immobilising a vehicle,
+  complementary sanctions.
+- Skidding in a curve, the order of first aid, mouth-to-nose breathing, nosebleeds, judging a
+  haemorrhage, driving position, seat belt at low speed, eyesight problems, objects on the floor,
+  bus at a stop, long vehicle swinging left, blind intersection, oncoming overtaker, a ball on the
+  road, a tractor that cannot signal.
+- Oil viscosity and the role of oil, thermostat, cooling belt, octane number, tyre wear.
+
+Left out because the answer could not be confirmed from the law: a Stop sign and a Give way sign
+reached at the same moment, the baton signal from the escort of an official convoy, how to signal
+an overtake at night in town, which wound disinfectant the exam expects, the full list of cases
+where the licence is kept or withdrawn, and radar detectors. Photo questions were again not
+reproduced.
+
+`rl45` (stay in the vehicle with hands on the wheel) and the first-aid answers follow the wording
+of the exam topics and standard teaching; they were not checked against a legal text.
 
 ## Road sign images
 
