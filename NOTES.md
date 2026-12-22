@@ -41,6 +41,7 @@ questions show an empty frame.
 | `index.html` | Page structure: full-width road scene (title, HUD and toggles sit on the sky), then the home / game / results screens on the grass below. |
 | `styles.css` | All styling. Design tokens are the CSS variables at the top. |
 | `js/gate.js` | The name box shown before the site opens, and the cookie that remembers it. |
+| `js/sync.js` | `Sync`: optional progress sync through a secret Gist on the player's GitHub account. |
 | `js/signs.js` | `SignArt`: builds the image address for a sign code, preloads images, and draws the top-down intersection diagrams. |
 | `js/catalog.js` | Turns `data/signs-catalog.js` into sign questions when the page loads. |
 | `js/scene.js` | `Scene`: the side-scrolling road, car, flags, particles and the drive animation. |
@@ -251,6 +252,32 @@ Enter on anything else shakes the box and clears it.
 - This is a curtain, not a lock: the word is readable in the public source and the files can be
   opened directly. It keeps casual visitors out, nothing more.
 
+## Sync
+
+GitHub Pages only serves files, so the site cannot store anything itself. Progress lives in the
+browser (`localStorage`, not cookies) and, when sync is on, also in a secret Gist on the player's
+own GitHub account.
+
+- Setting up: on the home screen, Sync → "Set up sync", paste a GitHub token that has only the
+  `gist` permission, Connect. This is done once per device. The token is stored in that browser
+  (`drumbun.sync`) and is sent only to `api.github.com`; it is never in the code or the repository.
+- The Gist holds one file, `drum-bun-progress.json`: everything in the saved data except the
+  settings (timer, sound, cartoon text, topic stay per device). On connect the site looks for an
+  existing Gist with that file and creates one only at the first save.
+- Saving: after every answer, after a run and after "Reset my stats", with a 1.5 s pause so quick
+  answers go out as one request.
+- Loading: when the page opens and when its tab becomes visible again (not during a run).
+- Which copy wins: every save stamps `updatedAt`; the newer copy replaces the older one whole.
+  There is no merging, so play on one device at a time. When a device that already has progress is
+  connected and the Gist has different progress, a dialog asks which one to keep.
+- "Turn off sync" removes the token from that browser only. The Gist stays on GitHub and can be
+  deleted there.
+- Limits: the token lives in the browser's storage for the `github.io` address, which is shared by
+  every site published from the same GitHub account, so keep it to the `gist` permission.
+- Tested against a simulated GitHub only (connect, wrong token, first save, second device,
+  conflict choice, newer copy on load, turning off). The real service was not exercised, because
+  that needs the owner's token.
+
 ## Hosting on GitHub Pages
 
 The site needs no build step, so GitHub Pages can serve the repository as it is: in the repository,
@@ -259,10 +286,10 @@ are relative, so it works under the `https://<username>.github.io/<repository>/`
 
 Browsers keep the stylesheet and scripts for a while, so a visitor can get a new page with old
 styles. To prevent that, every local file in `index.html` is loaded with a version mark
-(`styles.css?v=2`, `js/game.js?v=2`, …). **Whenever a stylesheet, script or data file changes, raise
+(`styles.css?v=3`, `js/game.js?v=3`, …). **Whenever a stylesheet, script or data file changes, raise
 that number on all of them** before pushing; the browser then fetches the new files.
 
 On a free GitHub account Pages only works for public repositories, and a published site is open to
 anyone who has the address.
 
-Saved stats live in each browser, so every device keeps its own.
+Saved stats live in each browser unless sync is switched on (see "Sync").

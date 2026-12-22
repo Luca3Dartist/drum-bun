@@ -98,6 +98,20 @@
     }
   };
 
+  const progress = () => {
+    const copy = { ...store };
+    delete copy.settings;
+    return copy;
+  };
+
+  const hasProgress = (data) => Boolean(data && (data.totalAnswered > 0 || Object.keys(data.seen || {}).length > 0));
+
+  const saveProgress = () => {
+    store.updatedAt = Date.now();
+    save();
+    Sync.push(progress());
+  };
+
   const Sound = (() => {
     let ctx = null;
     const ensure = () => {
@@ -295,6 +309,53 @@
     $("btn-start").focus({ preventScroll: true });
   };
 
+  const renderSync = () => {
+    const info = Sync.info();
+    const on = Sync.enabled();
+    const busy = info.status === "busy";
+    const node = $("sync-status");
+    node.textContent = info.message || (on ? "Progress is synced with your GitHub account." : "Progress is saved on this device only.");
+    node.dataset.state = info.message && !busy ? "error" : info.status;
+    $("sync-toggle").textContent = on ? "Turn off sync" : "Set up sync";
+    $("sync-toggle").disabled = busy && !on;
+    $("sync-connect").disabled = busy;
+    if (on) $("sync-form").hidden = true;
+  };
+
+  const adopt = (remote) => {
+    store = { ...blank(), ...remote, seen: remote.seen || {}, mistakes: remote.mistakes || {}, settings: store.settings };
+    save();
+    goHome();
+    toast("Progress loaded from sync");
+  };
+
+  const settle = (remote, asking) => {
+    if (run) return;
+    const localAt = store.updatedAt || 0;
+    const remoteAt = remote ? remote.updatedAt || 0 : -1;
+    let useRemote = remoteAt > localAt;
+    if (asking && hasProgress(remote) && hasProgress(store) && remoteAt !== localAt) {
+      useRemote = window.confirm("Both this device and your synced copy have progress.\n\nOK: use the synced copy on this device.\nCancel: keep this device's progress and overwrite the synced copy.");
+    }
+    if (useRemote) {
+      adopt(remote);
+      return;
+    }
+    if (hasProgress(store) && (asking || remoteAt < localAt)) {
+      if (asking || !store.updatedAt) {
+        store.updatedAt = Date.now();
+        save();
+      }
+      Sync.push(progress(), true);
+    }
+  };
+
+  const reconcile = async () => {
+    if (!Sync.enabled() || run) return;
+    const result = await Sync.pull();
+    if (result.ok) settle(result.remote, false);
+  };
+
   const updateFuel = () => {
     const share = run.remaining / TIME_LIMIT;
     const bar = $("fuel-bar");
@@ -384,7 +445,7 @@
       store.streak = 0;
       store.mistakes[q.id] = 1;
     }
-    save();
+    saveProgress();
 
     run.results.push({ q, correct, chosen: chosen ? chosen.text : null, gain });
     run.bonus += bonus;
@@ -479,7 +540,7 @@
     } else {
       store.perfectStreak = 0;
     }
-    save();
+    saveProgress();
 
     $("res-kicker").textContent = perfect ? "Perfect run!" : passed ? "Pass line crossed — nicely driven" : correct >= 4 ? "Close — a bit more practice" : "Back to the books";
     if (newBest) addBadge("New personal best", "var(--yellow)");
@@ -609,8 +670,28 @@
     store = blank();
     store.mistakes = {};
     store.settings = settings;
-    save();
+    saveProgress();
     goHome();
+  });
+  $("sync-toggle").addEventListener("click", () => {
+    if (Sync.enabled()) {
+      if (window.confirm("Turn off sync on this device? Your progress stays here and in your Gist.")) Sync.disconnect();
+      return;
+    }
+    const form = $("sync-form");
+    form.hidden = !form.hidden;
+    if (!form.hidden) $("sync-token").focus();
+  });
+  $("sync-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const token = $("sync-token").value.trim();
+    if (!token) return;
+    $("sync-token").value = "";
+    const result = await Sync.connect(token);
+    if (result.ok) settle(result.remote, true);
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") reconcile();
   });
   document.addEventListener("keydown", (event) => {
     if (event.metaKey || event.ctrlKey || event.altKey) return;
@@ -628,6 +709,9 @@
     $("hud-distance").textContent = fmt(m);
   };
   goHome();
+  Sync.listen(renderSync);
+  renderSync();
+  reconcile();
   requestAnimationFrame((now) => {
     timerLast = now;
     requestAnimationFrame(tick);
