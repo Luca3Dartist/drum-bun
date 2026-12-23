@@ -65,7 +65,7 @@
     bestPerfectStreak: 0,
     seen: {},
     mistakes: null,
-    settings: { timer: true, sound: true, cartoon: true, topic: "all" }
+    settings: { timer: true, sound: true, cartoon: true, topic: "all", unseen: false }
   });
 
   const load = () => {
@@ -183,6 +183,7 @@
       return { q, rank: Math.pow(Math.random(), 1 / (history * freq(q) * share * 100)) };
     });
     ranked.sort((a, b) => b.rank - a.rank);
+    if (store.settings.unseen) ranked.sort((a, b) => Number(Boolean(store.seen[a.q.id])) - Number(Boolean(store.seen[b.q.id])));
     return ranked.slice(0, RUN_LENGTH).map((item) => item.q);
   };
 
@@ -267,8 +268,9 @@
   const renderTopics = () => {
     const wrap = $("topics");
     wrap.replaceChildren();
-    const entries = [["all", "All topics", BANK.length]].concat(
-      Object.entries(TOPICS).map(([key, label]) => [key, label, BANK.filter((q) => q.c === key).length])
+    const listed = store.settings.unseen ? BANK.filter((q) => !store.seen[q.id]) : BANK;
+    const entries = [["all", "All topics", listed.length]].concat(
+      Object.entries(TOPICS).map(([key, label]) => [key, label, listed.filter((q) => q.c === key).length])
     );
     entries.forEach(([key, label, count]) => {
       const button = el("button", "topic", label);
@@ -289,6 +291,7 @@
     $("opt-timer").setAttribute("aria-pressed", String(store.settings.timer));
     $("opt-sound").setAttribute("aria-pressed", String(store.settings.sound));
     $("opt-font").setAttribute("aria-pressed", String(store.settings.cartoon));
+    $("opt-unseen").setAttribute("aria-pressed", String(store.settings.unseen));
     document.body.dataset.font = store.settings.cartoon ? "cartoon" : "plain";
     $("fuel").hidden = !store.settings.timer;
   };
@@ -620,6 +623,11 @@
     showQuestion();
     Sound.play("start");
     window.scrollTo({ top: 0, behavior: "smooth" });
+    if (mode !== "mistakes" && store.settings.unseen) {
+      const fresh = questions.filter((q) => !store.seen[q.id]).length;
+      if (fresh === 0) toast("No unseen questions left here");
+      else if (fresh < questions.length) toast(`Only ${fresh} unseen left here`);
+    }
   };
 
   const tick = (now) => {
@@ -663,6 +671,12 @@
     store.settings.cartoon = !store.settings.cartoon;
     save();
     renderToggles();
+  });
+  $("opt-unseen").addEventListener("click", () => {
+    store.settings.unseen = !store.settings.unseen;
+    save();
+    renderToggles();
+    renderTopics();
   });
   $("btn-reset").addEventListener("click", () => {
     if (!window.confirm("Reset all saved stats, streaks and question history?")) return;

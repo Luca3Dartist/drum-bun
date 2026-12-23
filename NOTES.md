@@ -30,6 +30,7 @@ Later requests, also built in:
 - Topics from fifteen more official practice tests added (see "Second official practice exam pass").
 - The site is called Drivellion (it was Drum Bun). Only the visible title changed: the storage keys,
   the cookie, the Gist file name and the repository keep the old name so no progress is lost.
+- An "Unseen only" switch in the Topic card, off by default (see "Question selection").
 
 ## How to open it
 
@@ -144,6 +145,18 @@ Each run draws 7 questions by weighted random sampling without replacement. Thre
   follow a rough estimate of the real exam's mix; no official per-chapter split is published.
 
 The frequency ratings are my own judgement of how often a sign is met on the road and in the exam.
+
+### Unseen only
+
+The "Unseen only" switch in the Topic card (`settings.unseen`, off by default) limits normal runs to
+questions that have never been answered, within the chosen topic. The draw is the same weighted one
+as above; the never-seen questions are then simply put first. While it is on, the numbers on the
+topic buttons count the unseen questions left instead of all questions.
+
+A run always has 7 questions, so when fewer than 7 unseen ones are left in the topic the rest are
+filled with seen questions and a message says how many unseen ones were left. With none left the
+run is a normal one. It is off by default because it stops mistakes from coming back in normal
+runs; the Mistakes run is not affected. The setting stays on the device and is not synced.
 
 ## Saved data
 
